@@ -1,0 +1,82 @@
+ href="#" class="btn-primary px-6 py-2.5 rounded-full font-semibold text-sm shadow-lg shadow-blue-500/30">
+                        Solicita Análisis Gratuito
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button class="text-neutral hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero-blog" class="pt-32 pb-16 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto mb-12">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 text-primary text-sm font-semibold mb-6 border border-blue-100">
+                    <i class="fa-solid fa-newspaper mr-2"></i>
+                    Centro de Conocimiento
+                </div>
+                <h1 class="text-4xl lg:text-6xl font-bold leading-tight mb-6 text-gray-900">
+                    Insights sobre <span class="gradient-text">Reputación Digital</span>
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Estrategias, casos de estudio y mejores prácticas para optimizar tu experiencia de cliente usando análisis de datos e inteligencia artificial.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="px-5 py-2 bg-primary text-white rounded-full font-medium text-sm hover:bg-blue-800 transition-colors shadow-md">
+                    Todos
+                </button>
+                <button class="px-5 py-2 bg-white text-neutral rounded-full font-medium text-sm hover:bg-gray-50 transition-colors border border-gray-200">
+                    Estrategia ORM
+                </button>
+                <button class="px-5 py-2 bg-white text-neutral rounded-full font-medium text-sm hover:bg-gray-50 transition-colors border border-gray-200">
+                    Inteligencia Artificial
+                </button>
+                <button class="px-5 py-2 bg-white text-neutral rounded-full font-medium text-sm hover:bg-gray-50 transition-colors border border-gray-200">
+                    Customer Experience
+                </button>
+                <button class="px-5 py-2 bg-white text-neutral rounded-full font-medium text-sm hover:bg-gray-50 transition-colors border border-gray-200">
+                    Casos de Éxito
+                </button>
+                <button class="px-5 py-2 bg-white text-neutral rounded-full font-medium text-sm hover:bg-gray-50 transition-colors border border-gray-200">
+                    Tendencias
+                </button>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="relative w-full max-w-2xl">
+                    <input type="text" placeholder="Buscar artículos..." class="w-full px-6 py-4 pl-14 rounded-full border-2 border-gray-200 focus:border-primary focus:outline-none text-gray-700 shadow-lg">
+                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <?php if (!empty($posts)): ?>
+    <section id="featured-post" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center mb-8">
+                <i class="fa-solid fa-star text-warning text-2xl mr-3"></i>
+                <h2 class="text-2xl font-bold text-gray-900">Artículo Destacado</h2>
+            </div>
+
+            <?php 
+            $featured_post = $posts[0]; // El post más reciente como destacado
+            $image_path = '../dashboard/blog/uploads/' . $featured_post['image'];
+            $fallback_image = 'https://storage.googleapis.com/uxpilot-auth.appspot.com/88f3685250-b690f0a4b41c891e261b.png';
+            $post_image = file_exists($image_path) ? $image_path : $fallback_image;
+            ?>
+            
+            <div class="blog-card h-[600px] cursor-pointer" onclick="window.location.href='/blog-post.php?id=<?php echo $featured_post['id']; ?>'">
+                <div class="relative h-full w-full">
+                    <img class="w-full h-full object-cover" src="<?php echo $post_image; ?>" alt="<?php echo htmlspecialchars($featured_post['title']); ?>" />
+                    <div class="blog-overlay"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8 lg:p-12">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 bg-secondary text-primary text-xs font-bold rounded-full"><?php echo strtoupper(htmlspecialchars($featured_post['category'])); ?></span>
+                            <span class="text-white/80 text-

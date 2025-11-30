@@ -1,0 +1,155 @@
+<!-- START SECTION: free-analysis -->
+<section id="free-analysis" class="py-24 bg-[#004AAD] relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#00C4FF]/30 blur-3xl rounded-full -mr-20 -mt-20"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="text-white">
+                <div class="inline-block px-3 py-1 bg-[#00C4FF]/20 rounded-full text-[#00C4FF] text-xs font-bold mb-4 border border-[#00C4FF]/30">
+                    <span>OFERTA LIMITADA</span>
+                </div>
+
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 leading-tight">
+                    Obtén tu Informe de Reputación <span class="text-[#00C4FF]">Gratuito</span>
+                </h2>
+
+                <p class="text-blue-100 text-lg mb-8">
+                    Descubre qué dicen tus clientes realmente. Te enviaremos un análisis detallado valorado en 300€ con insights accionables.
+                </p>
+
+                <div class="bg-white/10 rounded-xl p-6 backdrop-blur-sm border border-white/10">
+                    <h4 class="font-bold text-lg mb-4 flex items-center">
+                        <i class="fa-solid fa-file-lines mr-2 text-[#00C4FF]"></i> Tu informe incluye:
+                    </h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm text-blue-50">
+                            <i class="fa-solid fa-check-circle text-[#38B000] mr-3"></i> Puntuación de salud de marca
+                        </li>
+                        <li class="flex items-center text-sm text-blue-50">
+                            <i class="fa-solid fa-check-circle text-[#38B000] mr-3"></i> Análisis de sentimiento de 100 reseñas
+                        </li>
+                        <li class="flex items-center text-sm text-blue-50">
+                            <i class="fa-solid fa-check-circle text-[#38B000] mr-3"></i> Top 3 áreas de mejora urgente
+                        </li>
+                        <li class="flex items-center text-sm text-blue-50">
+                            <i class="fa-solid fa-check-circle text-[#38B000] mr-3"></i> Benchmarking contra competidores
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Lead Form Card -->
+            <div class="bg-white dark:bg-[#1E1E1E] rounded-2xl p-8 shadow-2xl relative">
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-[#FF8A00] rounded-full flex items-center justify-center text-white font-bold text-center text-sm shadow-lg transform rotate-12 hidden lg:flex flex-col">
+                    <span>GRATIS</span>
+                    <span class="text-xs font-normal opacity-90">x tiempo limitado</span>
+                </div>
+
+                <!-- FORMULARIO COMPLETO CORREGIDO -->
+                <form id="contact-form" method="POST" class="space-y-5">
+                    <div id="form-message" class="hidden p-4 rounded-lg mb-6"></div>
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Solicitud de análisis</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Completa los datos para recibir tu informe en 24h.</p>
+                    </div>
+
+                    <!-- NOMBRE -->
+                    <div>
+                        <label for="nombre" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre Completo</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="nombre" name="nombre" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400" placeholder="Ej. Juan Pérez">
+                        </div>
+                    </div>
+
+                    <!-- NEGOCIO -->
+                    <div>
+                        <label for="negocio" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre de la Empresa</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-building text-gray-400"></i>
+                            </div>
+                            <input type="text" id="negocio" name="negocio" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400" placeholder="Ej. Hotel VistaMar">
+                        </div>
+                    </div>
+
+                    <!-- GOOGLE MAPS -->
+                    <div>
+                        <label for="google_maps" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Enlace a Google Maps (Opcional)</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-map-location-dot text-gray-400"></i>
+                            </div>
+                            <input type="url" id="google_maps" name="google_maps" class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400" placeholder="https://maps.google.com/...">
+                        </div>
+                    </div>
+
+                    <!-- URL DEL NEGOCIO (NUEVO CAMPO) -->
+                    <div>
+                        <label for="business_url" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">URL del Negocio</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-globe text-gray-400"></i>
+                            </div>
+                            <input 
+                                type="url"
+                                id="business_url"
+                                name="business_url"
+                                required
+                                class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400"
+                                placeholder="https://tu-negocio.com"
+                            >
+                        </div>
+                    </div>
+                    <!-- FIN NUEVO CAMPO -->
+
+                    <!-- EMAIL -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Corporativo</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" id="email" name="email" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400" placeholder="tu@empresa.com">
+                        </div>
+                    </div>
+
+                    <!-- MENSAJE -->
+                    <div>
+                        <label for="mensaje" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mensaje</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 pt-3 flex items-start pointer-events-none">
+                                <i class="fa-solid fa-message text-gray-400"></i>
+                            </div>
+                            <textarea id="mensaje" name="mensaje" rows="4" minlength="14" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 resize-none" placeholder="Cuéntanos más sobre tu necesidad..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- RGPD -->
+                    <div class="mb-4">
+                        <label class="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                            <input type="checkbox" id="rgpd" name="rgpd" required class="mt-1">
+                            <span>Acepto la <a href="politica-privacidad.html" class="text-[#004AAD] hover:underline">política de privacidad</a> y los <a href="terminos-condiciones.html" class="text-[#004AAD] hover:underline">términos y condiciones</a>.</span>
+                        </label>
+                    </div>
+
+                    <!-- BOTÓN -->
+                    <div class="pt-2">
+                        <button type="submit" id="submit-btn" class="w-full bg-[#004AAD] text-white font-bold py-4 rounded-lg hover:bg-[#003885] transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Analizar mi Reputación Ahora
+                        </button>
+                        <p class="text-xs text-gray-400 mt-3 text-center">
+                            Al hacer clic, aceptas nuestra política de privacidad. Tus datos están 100% seguros.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END SECTION: free-analysis -->

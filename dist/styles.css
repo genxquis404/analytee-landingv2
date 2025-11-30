@@ -1,0 +1,79 @@
+/* TAILWIND CSS BASE - COMPILADO LOCALMENTE */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos críticos personalizados */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #004AAD; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #003885; }
+
+body { font-family: 'Roboto', sans-serif; color: #4A4A4A; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Fira Sans', sans-serif; }
+
+@keyframes spinGrow {
+  0%   { transform: scale(1) rotate(0deg); }
+  20%  { transform: scale(1.4) rotate(720deg); }
+  50%  { transform: scale(1.8) rotate(2160deg); }
+  100% { transform: scale(1) rotate(2160deg); }
+}
+.star-spin-grow {
+  animation: spinGrow 0.9s cubic-bezier(0.3, 0.7, 0.4, 1.2) forwards;
+}
+
+.shine {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg);
+  opacity: 0;
+}
+.bar-active .shine {
+  animation: shineMove 1.6s ease-in-out forwards;
+}
+@keyframes shineMove {
+  0%   { left: -40%; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* Mejora de contraste para accesibilidad AAA */
+:focus-visible {
+  outline: 3px solid #4CAF50;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.dark :focus-visible {
+  outline-color: #4CAF50;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  clip: auto;
+  white-space: normal;
+  background-color: #004AAD;
+  color: white;
+  border-radius: 0.5rem;
+  z-index: 50;
+}

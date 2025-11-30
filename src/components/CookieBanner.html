@@ -1,0 +1,57 @@
+<!-- START SECTION: cookie-banner -->
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-900 dark:bg-black text-white p-4 z-50 transform transition-transform duration-300">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+        <div class="mb-4 md:mb-0 md:mr-8">
+            <p class="text-sm">
+                Usamos cookies para mejorar tu experiencia en nuestro sitio. Al continuar navegando, aceptas nuestra
+                <a href="politica-cookies.html" class="text-[#00C4FF] hover:underline">política de cookies</a>.
+            </p>
+        </div>
+        <div class="flex space-x-4">
+            <button id="cookie-accept" class="bg-[#004AAD] text-white px-6 py-2 rounded-full hover:bg-[#003885] transition font-medium">
+                Aceptar todas
+            </button>
+            <button id="cookie-reject" class="bg-gray-700 text-white px-6 py-2 rounded-full hover:bg-gray-600 transition font-medium">
+                Rechazar no esenciales
+            </button>
+            <button id="cookie-preferences" class="text-white hover:text-gray-300 transition font-medium underline">
+                Preferencias
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie Preferences Modal -->
+<div id="cookie-preferences-modal" class="fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 z-[1000] hidden items-center justify-center">
+    <div class="cookie-modal-content bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-8 rounded-lg max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto">
+        <h2 class="text-2xl font-bold mb-6">Preferencias de Cookies</h2>
+        
+        <div class="cookie-category mb-6 pb-6 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+            <h3 class="font-semibold mb-2">Cookies Esenciales</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Necesarios para que el sitio funcione correctamente.</p>
+            <div class="cookie-toggle active" data-category="essential"></div>
+        </div>
+        
+        <div class="cookie-category mb-6 pb-6 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+            <h3 class="font-semibold mb-2">Cookies de Análisis</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Nos ayudan a mejorar el sitio analizando su uso.</p>
+            <div class="cookie-toggle" data-category="analytics"></div>
+        </div>
+        
+        <div class="cookie-category mb-6 pb-6 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+            <h3 class="font-semibold mb-2">Cookies de Marketing</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Se utilizan para personalizar la publicidad.</p>
+            <div class="cookie-toggle" data-category="marketing"></div>
+        </div>
+        
+        <div class="flex justify-end space-x-4 mt-8">
+            <button id="cookie-save-preferences" class="bg-[#004AAD] text-white px-6 py-2 rounded-full hover:bg-[#003885] transition">
+                Guardar preferencias
+            </button>
+            <button id="cookie-close-preferences" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-400 transition">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+<!-- END SECTION: cookie-banner -->

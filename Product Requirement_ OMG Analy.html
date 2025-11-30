@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMG Analysis Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 font-sans">
+
+<header id="header" class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-chart-line text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900">OMG Analysis</h1>
+                    <p class="text-xs text-slate-500">Google Maps Review Intelligence</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6">
+                <nav class="flex items-center space-x-6">
+                    <a href="#" class="text-sm font-medium text-primary">Dashboard</a>
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-slate-900">History</a>
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-slate-900">Settings</a>
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-slate-900">Help</a>
+                </nav>
+                <div class="flex items-center space-x-3">
+                    <button class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                        <i class="fa-solid fa-bell text-slate-600"></i>
+                    </button>
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="User" class="w-9 h-9 rounded-lg object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="main-content" class="max-w-7xl mx-auto px-6 py-8">
+    
+    <section id="upload-section" class="mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Upload Review Data</h2>
+                    <p class="text-slate-600">Upload your CSV or TXT files containing Google Maps reviews for AI-powered analysis</p>
+                </div>
+                <div class="flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-lg">
+                    <i class="fa-solid fa-circle-info text-primary"></i>
+                    <span class="text-sm font-medium text-primary">Supported: CSV, TXT</span>
+                </div>
+            </div>
+            
+            <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-12 text-center hover:border-primary hover:bg-blue-50 transition-all cursor-pointer">
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-cloud-arrow-up text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 mb-2">Drag and drop your files here</h3>
+                    <p class="text-slate-600 mb-4">or click to browse from your computer</p>
+                    <button class="px-6 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors">
+                        <i class="fa-solid fa-folder-open mr-2"></i>Browse Files
+                    </button>
+                    <p class="text-xs text-slate-500 mt-4">Maximum file size: 50MB</p>
+                </div>
+            </div>
+
+            <div id="uploaded-files" class="mt-6 space-y-3">
+                <div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-file-csv text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">reviews_dataset_2024.csv</h4>
+                            <p class="text-sm text-slate-500">2.4 MB • Uploaded 2 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Ready</span>
+                        <button class="w-9 h-9 rounded-lg hover:bg-slate-200 flex items-center justify-center">
+                            <i class="fa-solid fa-trash text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-file-lines text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900">additional_comments.txt</h4>
+                            <p class="text-sm text-slate-500">156 KB • Uploaded 5 minutes ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Ready</span>
+                        <button class="w-9 h-9 rounded-lg hover:bg-slate-200 flex items-center justify-center">
+                            <i class="fa-solid fa-trash text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-lg transition-colors">
+                        <i class="fa-solid fa-rotate-right mr-2"></i>Clear All
+                    </button>
+                </div>
+                <button id="analyze-btn" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg shadow-blue-500/30 transition-all">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Start AI Analysis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="analysis-overview" class="mb-8">
+        <div class="grid grid-cols-4 gap-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-star text-blue-600 text-xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">+12%</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-900 mb-1">4.6</h3>
+                <p class="text-sm text-slate-600">Average Rating</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-comments text-purple-600 text-xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">+8%</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-900 mb-1">12,847</h3>
+                <p class="text-sm text-slate-600">Total Reviews</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-face-smile text-green-600 text-xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">+5%</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-900 mb-1">87%</h3>
+                <p class="text-sm text-slate-600">Positive Sentiment</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-clock text-amber-600 text-xl"></i>
+                    </div>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">2.3h</span>
+                </div>
+                <h3 class="text-3xl font-bold text-slate-900 mb-1">3.2h</h3>
+                <p class="text-sm text-slate-600">Avg Response Time</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="analysis-results" class="mb-8">
+        <div class="grid grid-cols-3 gap-6">
+            <div class="col-span-2">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">Rating Distribution Analysis</h2>
+                        <select class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-700">
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>Last Year</option>
+                            <option>All Time</option>
+                        </select>
+                    </div>
+                    <div id="rating-chart" style="height: 400px;"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">Sentiment Trend Over Time</h2>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-primary text-white text-xs font-medium rounded-lg">Week</button>
+                            <button class="px-3 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-200">Month</button>
+                            <button class="px-3 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-lg hover:bg-slate-200">Year</button>
+                        </div>
+                    </div>
+                    <div id="sentiment-chart" style="height: 400px;"></div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Sentiment Breakdown</h3>
+                    <div id="sentiment-pie-chart" style="height: 300px;"></div>
+                    <div class="mt-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <span class="text-sm font-medium text-slate-700">Positive</span>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">11,177</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-amber-500 rounded-full"></div>
+                                <span class="text-sm font-medium text-slate-700">Neutral</span>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">1,284</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <span class="text-sm font-medium text-slate-700">Negative</span>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">386</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg p-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-sparkles text-white text-xl"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-white/20 text-white text-xs font-semibold rounded-full">AI Insight</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3">Key Findings</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-check mt-0.5"></i>
+                            <span>Customer service praised in 78% of reviews</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-check mt-0.5"></i>
+                            <span>Wait times mentioned negatively in 23%</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-check mt-0.5"></i>
+                            <span>Product quality rated excellent by 89%</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-check mt-0.5"></i>
+                            <span>Location accessibility needs improvement</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="keyword-analysis" class="mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">Top Keywords & Themes</h2>
+                    <p class="text-sm text-slate-600">Most frequently mentioned topics in customer reviews</p>
+                </div>
+                <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg text-sm">
+                    <i class="fa-solid fa-filter mr-2"></i>Filter
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-5 gap-4 mb-6">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl font-bold text-blue-700">1,847</span>
+                        <i class="fa-solid fa-users text-blue-600"></i>
+                    </div>
+                    <p class="text-sm font-medium text-blue-900">Customer Service</p>
+                    <div class="mt-2 flex items-center text-xs text-blue-700">
+                        <i class="fa-solid fa-arrow-up mr-1"></i>
+                        <span>+15%</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl font-bold text-green-700">1,523</span>
+                        <i class="fa-solid fa-box text-green-600"></i>
+                    </div>
+                    <p class="text-sm font-medium text-green-900">Product Quality</p>
+                    <div class="mt-2 flex items-center text-xs text-green-700">
+                        <i class="fa-solid fa-arrow-up mr-1"></i>
+                        <span>+8%</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4 border border-purple-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl font-bold text-purple-700">1,289</span>
+                        <i class="fa-solid fa-clock text-purple-600"></i>
+                    </div>
+                    <p class="text-sm font-medium text-purple-900">Wait Time</p>
+                    <div class="mt-2 flex items-center text-xs text-red-700">
+                        <i class="fa-solid fa-arrow-down mr-1"></i>
+                        <span>-12%</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl font-bold text-amber-700">1,156</span>
+                        <i class="fa-solid fa-location-dot text-amber-600"></i>
+                    </div>
+                    <p class="text-sm font-medium text-amber-900">Location</p>
+                    <div class="mt-2 flex items-center text-xs text-amber-700">
+                        <i class="fa-solid fa-arrow-up mr-1"></i>
+                        <span>+5%</span>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-rose-50 to-rose-100 rounded-xl p-4 border border-rose-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl font-bold text-rose-700">967</span>
+                        <i class="fa-solid fa-dollar-sign text-rose-600"></i>
+                    </div>
+                    <p class="text-sm font-medium text-rose-900">Pricing</p>
+                    <div class="mt-2 flex items-center text-xs text-green-700">
+                        <i class="fa-solid fa-arrow-up mr-1"></i>
+                        <span>+3%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 mb-3 flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                        Positive Keywords
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">excellent service</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">friendly staff</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">high quality</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">great experience</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">highly recommend</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">fast delivery</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">professional</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">clean facility</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">value for money</span>
+                        <span class="px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">helpful</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-slate-900 mb-3 flex items-center">
+                        <div class="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
+                        Negative Keywords
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">long wait</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">poor service</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">overpriced</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">rude staff</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">parking issues</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">disappointing</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">not worth it</span>
+                        <span class="px-3 py-1.5 bg-red-50 text-red-700 text-sm font-medium rounded-lg border border-red-200">difficult access</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="detailed-reviews" class="mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">Recent Reviews Analysis</h2>
+                    <p class="text-sm text-slate-600">AI-categorized customer feedback with sentiment scores</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <select class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-700">
+                        <option>All Sentiments</option>
+                        <option>Positive Only</option>
+                        <option>Neutral Only</option>
+                        <option>Negative Only</option>
+                    </select>
+                    <button class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg text-sm">
+                        <i class="fa-solid fa-download mr-2"></i>Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Sarah Johnson</h4>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <div class="flex items-center text-amber-500">
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-500">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Positive 95%</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-3">Absolutely outstanding experience! The customer service team went above and beyond to help me find exactly what I needed. The facility was spotless, and the staff were incredibly knowledgeable and friendly. Will definitely be returning!</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded">Customer Service</span>
+                        <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs font-medium rounded">Quality</span>
+                        <span class="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">Cleanliness</span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="User" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Michael Chen</h4>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <div class="flex items-center text-amber-500">
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-regular fa-star text-xs"></i>
+                                        <i class="fa-regular fa-star text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-500">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">Neutral 62%</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-3">The product quality is great, but the wait time was longer than expected. Had to wait about 45 minutes before being served. The staff apologized and were professional, but this could be improved during peak hours.</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded">Wait Time</span>
+                        <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs font-medium rounded">Quality</span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg" alt="User" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Emily Rodriguez</h4>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <div class="flex items-center text-amber-500">
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star-half-stroke text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-500">5 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Positive 88%</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-3">Great value for money! The pricing is competitive and the quality matches the cost. Location is convenient with easy parking. Staff could be a bit more attentive, but overall a solid choice.</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded">Pricing</span>
+                        <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs font-medium rounded">Location</span>
+                        <span class="px-2 py-1 bg-green-50 text-green-700 text-xs font-medium rounded">Value</span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-8.jpg" alt="User" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-semibold text-slate-900">David Thompson</h4>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <div class="flex items-center text-amber-500">
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-solid fa-star text-xs"></i>
+                                        <i class="fa-regular fa-star text-xs"></i>
+                                        <i class="fa-regular fa-star text-xs"></i>
+                                        <i class="fa-regular fa-star text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-slate-500">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full">Negative 78%</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed mb-3">Disappointed with the service. The staff seemed disorganized and I was given incorrect information twice. The pricing is also higher than competitors in the area. Would not recommend based on this experience.</p>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded">Customer Service</span>
+                        <span class="px-2 py-1 bg-purple-50 text-purple-700 text-xs font-medium rounded">Pricing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center">
+                <button class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg">
+                    Load More Reviews
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="recommendations" class="mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">AI-Generated Recommendations</h2>
+                    <p class="text-sm text-slate-600">Actionable insights based on review analysis</p>
+                </div>
+                <span class="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-semibold rounded-lg">
+                    <i class="fa-solid fa-robot mr-2"></i>AI Powered
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="border-l-4 border-green-500 bg-green-50 rounded-lg p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-thumbs-up text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-2">Strengths to Leverage</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Continue emphasizing exceptional customer service in marketing materials</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Highlight product quality as a key differentiator</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-600 mr-2 mt-1"></i>
+                                    <span>Showcase cleanliness and facility maintenance</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-red-500 bg-red-50 rounded-lg p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-exclamation-triangle text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-2">Areas for Improvement</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-times text-red-600 mr-2 mt-1"></i>
+                                    <span>Implement queue management system to reduce wait times</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-times text-red-600 mr-2 mt-1"></i>
+                                    <span>Improve parking accessibility and signage</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-times text-red-600 mr-2 mt-1"></i>
+                                    <span>Review pricing strategy against competitors</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-blue-500 bg-blue-50 rounded-lg p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-lightbulb text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-2">Quick Wins</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-blue-600 mr-2 mt-1"></i>
+                                    <span>Staff training program for peak hour management</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-blue-600 mr-2 mt-1"></i>
+                                    <span>Implement online booking to manage customer flow</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-star text-blue-600 mr-2 mt-1"></i>
+                                    <span>Create FAQ section based on common questions</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-purple-500 bg-purple-50 rounded-lg p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 mb-2">Long-term Strategy</h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-arrow-trend-up text-purple-600 mr-2 mt-1"></i>
+                                    <span>Develop loyalty program to retain satisfied customers</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-arrow-trend-up text-purple-600 mr-2 mt-1"></i>
+                                    <span>Expand facility to accommodate higher volume</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-arrow-trend-up text-purple-600 mr-2 mt-1"></i>
+                                    <span>Implement CRM system for personalized service</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download-section" class="mb-8">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl shadow-xl p-8">
+            <div class="flex items-center justify-between">
+                <div class="text-white">
+                    <h2 class="text-2xl font-bold mb-2">Download Complete Analysis Report</h2>
+                    <p class="text-blue-100 mb-4">Get a comprehensive PDF report with all insights, charts, and recommendations</p>
+                    <div class="flex items-center space-x-6 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Full sentiment analysis</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Keyword breakdown</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>AI recommendations</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Visual charts & graphs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col space-y-3">
+                    <button class="px-8 py-4 bg-white hover:bg-slate-100 text-blue-700 font-bold rounded-xl shadow-lg transition-all flex items-center space-x-3">
+                        <i class="fa-solid fa-file-pdf text-2xl"></i>
+                        <div class="text-left">
+                            <div class="text-sm">Download Report</div>
+                            <div class="text-xs text-slate-500">PDF Format</div>
+                        </div>
+                    </button>
+                    <button class="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email Report</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="export-options" class="mb-8">
+        <div class="grid grid-cols-4 gap-6">
+            <button class="bg-white hover:shadow-lg border border-slate-200 rounded-xl p-6 text-center transition-all group">
+                <div class="w-16 h-16 bg-red-100 group-hover:bg-red-200 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
+                    <i class="fa-solid fa-file-pdf text-red-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Export as PDF</h3>
+                <p class="text-xs text-slate-500">Complete analysis report</p>
+            </button>
+            <button class="bg-white hover:shadow-lg border border-slate-200 rounded-xl p-6 text-center transition-all group">
+                <div class="w-16 h-16 bg-green-100 group-hover:bg-green-200 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
+                    <i class="fa-solid fa-file-excel text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Export as Excel</h3>
+                <p class="text-xs text-slate-500">Raw data & statistics</p>
+            </button>
+            <button class="bg-white hover:shadow-lg border border-slate-200 rounded-xl p-6 text-center transition-all group">
+                <div class="w-16 h-16 bg-blue-100 group-hover:bg-blue-200 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
+                    <i class="fa-solid fa-file-word text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Export as Word</h3>
+                <p class="text-xs text-slate-500">Editable document</p>
+            </button>
+            <button class="bg-white hover:shadow-lg border border-slate-200 rounded-xl p-6 text-center transition-all group">
+                <div class="w-16 h-16 bg-purple-100 group-hover:bg-purple-200 rounded-xl flex items-center justify-center mx-auto mb-3 transition-colors">
+                    <i class="fa-solid fa-file-powerpoint text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-slate-900 mb-1">Export as PPT</h3>
+                <p class="text-xs text-slate-500">Presentation slides</p>
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<footer id="footer" class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-800 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold text-slate-900">OMG Analysis</span>
+                </div>
+                <nav class="flex items-center space-x-6">
+                    <a href="#" class="text-sm text-slate-600 hover:text-slate-900">Privacy Policy</a>
+                    <a href="#" class="text-sm text-slate-600 hover:text-slate-900">Terms of Service</a>
+                    <a href="#" class="text-sm text-slate-600 hover:text-slate-900">Documentation</a>
+                    <a href="#" class="text-sm text-slate-600 hover:text-slate-900">Support</a>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm text-slate-500">© 2024 OMG Analysis. All rights reserved.</span>
+                <div class="flex items-center space-x-2">
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                        <i class="fa-brands fa-twitter text-slate-600"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                        <i class="fa-brands fa-linkedin text-slate-600"></i>
+                    </a>
+                    <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                        <i class="fa-brands fa-github text-slate-600"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('load', function() {
+    try {
+        var ratingData = [{
+            x: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+            y: [8234, 2847, 1284, 386, 96],
+            type: 'bar',
+            marker: {
+                color: ['#22c55e', '#84cc16', '#eab308', '#f97316', '#ef4444']
+            }
+        }];
+
+        var ratingLayout = {
+            title: { text: '', font: { size: 0 } },
+            xaxis: { title: 'Rating' },
+            yaxis: { title: 'Number of Reviews' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            showlegend: false
+        };
+
+        Plotly.newPlot('rating-chart', ratingData, ratingLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+
+        var sentimentData = [
+            {
+                x: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'],
+                y: [82, 85, 84, 87, 89, 88, 87],
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Positive',
+                line: { color: '#22c55e', width: 3 },
+                fill: 'tozeroy'
+            },
+            {
+                x: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'],
+                y: [12, 10, 11, 10, 8, 9, 10],
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Neutral',
+                line: { color: '#eab308', width: 3 }
+            },
+            {
+                x: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'],
+                y: [6, 5, 5, 3, 3, 3, 3],
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Negative',
+                line: { color: '#ef4444', width: 3 }
+            }
+        ];
+
+        var sentimentLayout = {
+            title: { text: '', font: { size: 0 } },
+            xaxis: { title: 'Time Period' },
+            yaxis: { title: 'Percentage (%)' },
+            margin: { t: 20, r: 20, b: 60, l: 60 },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            showlegend: true,
+            legend: { orientation: 'h', y: -0.2 }
+        };
+
+        Plotly.newPlot('sentiment-chart', sentimentData, sentimentLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+
+        var pieData = [{
+            labels: ['Positive', 'Neutral', 'Negative'],
+            values: [11177, 1284, 386],
+            type: 'pie',
+            marker: {
+                colors: ['#22c55e', '#eab308', '#ef4444']
+            },
+            textinfo: 'percent',
+            textposition: 'inside',
+            hovertemplate: '%{label}<br>%{value} reviews<br>%{percent}<extra></extra>'
+        }];
+
+        var pieLayout = {
+            margin: { t: 0, r: 0, b: 0, l: 0 },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff',
+            showlegend: false
+        };
+
+        Plotly.newPlot('sentiment-pie-chart', pieData, pieLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+
+    } catch(e) {
+        console.error('Chart rendering error:', e);
+    }
+});
+</script>
+
+</body>
+</html>

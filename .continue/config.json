@@ -1,0 +1,41 @@
+{
+  "models": [
+    {
+      "title": "Zhipu AI GLM-4.6",
+      "provider": "openai-compatible",
+      "model": "glm-4-6",
+      "apiBase": "https://open.bigmodel.cn/api/paas/v4/",
+      "apiKey": "TU_API_KEY"
+    }
+  ],
+
+  "tabAutocompleteModel": {
+    "title": "Zhipu AI GLM-4.6",
+    "provider": "openai-compatible",
+    "model": "glm-4-6",
+    "apiBase": "https://open.bigmodel.cn/api/paas/v4/",
+    "apiKey": "7bbd32acf27b4b61a1a247f79f83931b.69MhoDoWBSZLTkAf"
+  },
+
+  "codebase": {
+    "depth": 5,
+    "include": [
+      "**/*.php",
+      "**/*.html",
+      "**/*.css",
+      "**/*.js",
+      "dashboard/**",
+      "public/**",
+      "api/**"
+    ],
+    "exclude": [
+      "node_modules/**",
+      "vendor/**",
+      ".git/**",
+      "uploads/**",
+      "cache/**"
+    ]
+  },
+
+  "allowAnonymousTelemetry": false
+}

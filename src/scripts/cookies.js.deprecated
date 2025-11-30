@@ -1,0 +1,13 @@
+/**
+ * Cookie Management Script - DEPRECATED
+ * Este archivo ha sido reemplazado por cookies-gdpr.js
+ * Mantenido por referencia histórica
+ * 
+ * FECHA DE DEPRECACIÓN: 2025-11-23
+ * MOTIVO: Consolidación en implementación GDPR compliant
+ */
+
+console.warn('cookies.js está DEPRECATED. Usando cookies-gdpr.js en su lugar.');
+
+// No ejecutar nada para evitar conflictos
+// El código original ha sido movido a cookies-gdpr.js

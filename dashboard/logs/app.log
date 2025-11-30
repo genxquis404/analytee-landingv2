@@ -1,0 +1,4 @@
+[2025-11-29 14:34:04] [PID:14268] [IP:0.0.0.0] [USER:anonymous] [INFO] [bootstrap.php:39] Bootstrap iniciado
+[2025-11-29 14:34:04] [ERROR] [db.php:27] Error en conexión MySQL | {"host":"localhost","db":"analytee_db","error":"could not find driver"}
+[2025-11-29 20:56:26] [PID:28080] [IP:::1] [USER:anonymous] [INFO] [bootstrap.php:39] Bootstrap iniciado
+[2025-11-29 20:56:27] [PID:28080] [IP:::1] [USER:anonymous] [ERROR] [db.php:27] Error en conexión MySQL | {"host":"localhost","db":"analytee_db","error":"could not find driver"}

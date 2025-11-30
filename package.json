@@ -1,0 +1,15 @@
+{
+  "name": "analytee-landing",
+  "version": "1.0.0",
+  "description": "Analytee Landing Page - Performance Optimized",
+  "scripts": {
+    "build:css": "tailwindcss -i src/styles/global.css -o dist/main.min.css --minify",
+    "build:critical": "node build-critical-css.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.3.6",
+    "postcss": "^8.4.31",
+    "autoprefixer": "^10.4.16",
+    "cssnano": "^6.0.1"
+  }
+}

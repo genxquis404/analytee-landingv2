@@ -1,0 +1,22 @@
+<?php
+require_once __DIR__ . '/../dashboard/db.php';
+
+$posts = [];
+
+try {
+    $stmt = $pdo->prepare('
+        SELECT p.id, p.title, p.slug, p.excerpt, p.image, p.created_at, 
+               p.content, COALESCE(c.name, "Sin categoría") AS category,
+               COALESCE(p.reading_time, 5) AS reading_time,
+               COALESCE(p.author, "Analytee") AS author
+        FROM posts p
+        LEFT JOIN categories c ON p.category_id = c.id
+        WHERE p.status = "published"
+        ORDER BY p.created_at DESC
+    ');
+    $stmt->execute();
+    $posts = $stmt->fetchAll();
+} catch (PDOException $e) {
+    error_log('Error fetching posts: ' . $e->getMessage());
+}
+?>

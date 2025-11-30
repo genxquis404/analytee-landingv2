@@ -1,0 +1,200 @@
+Listado de rutas de carpetas
+El número de serie del volumen es 7E92-6B46
+D:.
+|   .htaccess
+|   404.html
+|   analytee-landingv2.zip
+|   aviso-legal.html
+|   blog-post.php
+|   blog_dashborad.html
+|   blog_feed.html
+|   dashboard.html
+|   estructura.txt
+|   faq_feed.php
+|   index.html
+|   politica-cookies.html
+|   politica-privacidad.html
+|   POMG_Analy.html
+|   Product Requirement_ Analytee.html
+|   Product Requirement_ OMG Analy.html
+|   README_MODULAR_STRUCTURE.md
+|   robots.txt
+|   server-config.conf
+|   sitemap.xml
+|   terminos-condiciones.html
+|   
++---backend
+|       send-mail - copia.php
+|       send-mail.php
+|       smtp-config.php
+|       
++---blog
+|       .htaccess
+|       index.php
+|       
++---dashboard
+|   |   .env
+|   |   .env.example
+|   |   .gitkeep
+|   |   .htaccess
+|   |   auth.php
+|   |   dashboard.html
+|   |   env-loader.php
+|   |   index.php
+|   |   login.php
+|   |   logout.php
+|   |   migrate_passwords.php
+|   |   README.md
+|   |   security-config.php
+|   |   security.php
+|   |   test_auth.php
+|   |   test_security.php
+|   |   test_session.php
+|   |   
+|   +---blog
+|   |   |   .htaccess
+|   |   |   create.html
+|   |   |   create.php
+|   |   |   delete.php
+|   |   |   edit.php
+|   |   |   index.php
+|   |   |   store.php
+|   |   |   update.php
+|   |   |   view.php
+|   |   |   
+|   |   \---data
+|   |           posts.json
+|   |           
+|   +---faq
+|   |   |   create.php
+|   |   |   delete.php
+|   |   |   edit.php
+|   |   |   index.php
+|   |   |   store.php
+|   |   |   update.php
+|   |   |   
+|   |   \---data
+|   |           faqs.json
+|   |           
+|   \---ormcx
+|       |   config.php
+|       |   index.php
+|       |   prompt.php
+|       |   README_CONFIG.md
+|       |   save_config.php
+|       |   save_prompt.php
+|       |   test_config.php
+|       |   test_prompt.php
+|       |   
+|       \---data
+|               prompt.json
+|               settings.json
+|               
++---dist
+|       scripts.min.js
+|       styles.css
+|       
++---images
+|       logo.png
+|       
++---public
+|   \---assets
+|           .gitkeep
+|           android-chrome-192x192.png
+|           android-chrome-512x512.png
+|           apple-touch-icon-120x120.png
+|           apple-touch-icon-152x152.png
+|           apple-touch-icon-180x180.png
+|           apple-touch-icon-76x76.png
+|           apple-touch-icon.png
+|           favicon.ico
+|           hero.png
+|           logo.png
+|           logo_hero.png
+|           site.webmanifest
+|           
++---report
+|       analisis_gdpr_accesibilidad_cookies_2025-11-23.md
+|       auditoria_completa_blog_2025-11-25_15-29.md
+|       auditoria_seo.pdf
+|       blog_publico_implementacion_final_2025-11-25_20-19.md
+|       carga_hero_png_2025-11-22.md
+|       checklist_validacion_cookies_2025-11-23.md
+|       correcciones_finales_blog_2025-11-25_15-04.md
+|       correcciones_menu_responsive_2025-11-25_22-28.md
+|       dashboard_estructura_final_2025-11-24.md
+|       dashboard_reorganizacion_2025-11-24.md
+|       dashboard_verificacion_final_2025-11-24.md
+|       debug_report_2025-11-25_14-43.md
+|       diagnostico_2025-11-23_16-21.md
+|       diagnostico_2025-11-24_18-25.md
+|       diagnostico_2025-11-25_14-41.md
+|       diagnostico_banner_cookies_2025-11-23.md
+|       diagnostico_menu_responsive_2025-11-25_22-24.md
+|       diagnostico_ventana_cookies_2025-11-23.md
+|       documentacion_modulo_blog_2025-11-24.md
+|       faq_manager_implementacion_completa_2025-11-25_21-00.md
+|       faq_manager_navegacion_completa_2025-11-25_21-08.md
+|       implementacion_endpoint_blog_feed_2025-11-24.md
+|       implementacion_endpoint_faq_feed_2025-11-25_21-57.md
+|       implementacion_pagina_404_2025-11-23.md
+|       implementacion_solucion_cookies_2025-11-23.md
+|       informe_auditoria_cookies_2025-11-23.md
+|       mejoras_seo_accesibilidad_2025-11-23.md
+|       menu_responsive_validacion_final_2025-11-25_22-33.md
+|       optimizacion_rendimiento_2025-11-22.md
+|       plan_accion_correctivo_cookies_2025-11-23.md
+|       plan_implementacion_blog_dashboard_2025-11-24.md
+|       seguridad_dashboard_2025-11-24_18-36.md
+|       tema_oscuro_implementation_2025-11-22.md
+|       validacion_core_web_vitals_2025-11-23.md
+|       verificacion_modular_2025-11-24_18-29.md
+|       
++---src
+|   +---components
+|   |       About.html
+|   |       Cases.html
+|   |       ClosingCTA.html
+|   |       CookieBanner.html
+|   |       CTA.html
+|   |       FAQ.html
+|   |       Features.html
+|   |       FeatureShowoff.html
+|   |       Footer.html
+|   |       FreeAnalysis.html
+|   |       Header.html
+|   |       Hero.html
+|   |       Insights.html
+|   |       Logos.html
+|   |       Methodology.html
+|   |       PainPoints.html
+|   |       Reviews.html
+|   |       ValueProps.html
+|   |       
+|   +---data
+|   |       faq.json
+|   |       features.json
+|   |       reviews.json
+|   |       
+|   +---pages
+|   |       404.html
+|   |       index.html
+|   |       
+|   +---scripts
+|   |       analytics.js
+|   |       cookies-gdpr.js
+|   |       cookies.js.deprecated
+|   |       lazyload.js
+|   |       
+|   +---seo
+|   |       meta.json
+|   |       opengraph.json
+|   |       schema.json
+|   |       
+|   \---styles
+|           critical.css
+|           global.css
+|           
+\---test
+        cookies-test.html
+        

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A73E8',
+                        secondary: '#F1F3F4',
+                        accent: '#34A853',
+                        text: '#202124',
+                        border: '#E0E0E0'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-text">
+    <div id="header" class="bg-white border-b border-border px-8 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <i class="fa-solid fa-blog text-primary text-2xl"></i>
+                <h1 class="text-2xl font-semibold text-text">Blog Management</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="flex items-center space-x-2 px-4 py-2 text-text hover:bg-secondary rounded">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="Profile" class="w-8 h-8 rounded-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <div class="flex h-screen">
+        <aside id="sidebar" class="w-64 bg-secondary border-r border-border">
+            <nav class="p-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 text-text hover:bg-white rounded">
+                            <i class="fa-solid fa-tachometer-alt w-5"></i>
+                            <span class="font-medium">Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-primary text-white rounded">
+                            <i class="fa-solid fa-plus w-5"></i>
+                            <span class="font-medium">Create Post</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 text-text hover:bg-white rounded">
+                            <i class="fa-solid fa-file-text w-5"></i>
+                            <span class="font-medium">All Posts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 text-text hover:bg-white rounded">
+                            <i class="fa-solid fa-tags w-5"></i>
+                            <span class="font-medium">Categories</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 text-text hover:bg-white rounded">
+                            <i class="fa-solid fa-users w-5"></i>
+                            <span class="font-medium">Authors</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-3 text-text hover:bg-white rounded">
+                            <i class="fa-solid fa-cog w-5"></i>
+                            <span class="font-medium">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="main-content" class="flex-1 overflow-auto">
+            <div class="p-8">
+                <div id="page-header" class="mb-8">
+                    <h2 class="text-3xl font-bold text-text mb-2">Create New Blog Post</h2>
+                    <p class="text-gray-600">Fill in the details below to create and publish your blog post.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-8">
+                    <div id="main-form" class="col-span-2">
+                        <div id="title-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">Post Title</label>
+                            <input type="text" placeholder="Enter your blog post title..." class="w-full px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+
+                        <div id="slug-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">URL Slug</label>
+                            <div class="flex items-center">
+                                <span class="text-gray-500 text-sm mr-2">yoursite.com/blog/</span>
+                                <input type="text" placeholder="auto-generated-slug" class="flex-1 px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div id="description-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">Description</label>
+                            <textarea placeholder="Brief description of your blog post..." rows="3" class="w-full px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"></textarea>
+                        </div>
+
+                        <div id="editor-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">Content</label>
+                            <div class="border border-border rounded">
+                                <div class="border-b border-border p-3 bg-secondary">
+                                    <div class="flex items-center space-x-2">
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-bold"></i></button>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-italic"></i></button>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-underline"></i></button>
+                                        <div class="w-px h-6 bg-border"></div>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-list-ul"></i></button>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-list-ol"></i></button>
+                                        <div class="w-px h-6 bg-border"></div>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-link"></i></button>
+                                        <button class="p-2 hover:bg-white rounded"><i class="fa-solid fa-image"></i></button>
+                                    </div>
+                                </div>
+                                <textarea placeholder="Start writing your blog content here..." rows="12" class="w-full px-4 py-3 border-0 focus:outline-none resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div id="tags-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">Tags</label>
+                            <div class="flex flex-wrap gap-2 p-3 border border-border rounded min-h-[48px] focus-within:ring-2 focus-within:ring-primary">
+                                <span class="bg-primary text-white px-3 py-1 rounded text-sm flex items-center">
+                                    Technology
+                                    <i class="fa-solid fa-times ml-2 cursor-pointer"></i>
+                                </span>
+                                <span class="bg-primary text-white px-3 py-1 rounded text-sm flex items-center">
+                                    Web Development
+                                    <i class="fa-solid fa-times ml-2 cursor-pointer"></i>
+                                </span>
+                                <input type="text" placeholder="Add tags..." class="flex-1 min-w-[120px] outline-none">
+                            </div>
+                        </div>
+
+                        <div id="keywords-section" class="mb-6">
+                            <label class="block text-sm font-medium text-text mb-2">SEO Keywords</label>
+                            <input type="text" placeholder="Enter SEO keywords separated by commas..." class="w-full px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div id="sidebar-form" class="col-span-1">
+                        <div id="publish-section" class="bg-white border border-border rounded p-6 mb-6">
+                            <h3 class="text-lg font-semibold text-text mb-4">Publish</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-text mb-2">Status</label>
+                                    <select class="w-full px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option>Draft</option>
+                                        <option>Published</option>
+                                        <option>Scheduled</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text mb-2">Author</label>
+                                    <select class="w-full px-4 py-3 border border-border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option>John Doe</option>
+                                        <option>Jane Smith</option>
+                                        <option>Mike Johnson</option>
+                                    </select>
+                                </div>
+                                <div class="flex space-x-2 pt-4">
+                                    <button class="flex-1 bg-secondary text-text px-4 py-3 rounded font-medium hover:bg-gray-300 transition-colors">
+                                        Save Draft
+                                    </button>
+                                    <button class="flex-1 bg-accent text-white px-4 py-3 rounded font-medium hover:bg-green-600 transition-colors">
+                                        Publish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="featured-image-section" class="bg-white border border-border rounded p-6 mb-6">
+                            <h3 class="text-lg font-semibold text-text mb-4">Featured Image</h3>
+                            <div class="border-2 border-dashed border-border rounded-lg p-6 text-center">
+                                <i class="fa-solid fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <p class="text-gray-600 mb-4">Drop image here or click to upload</p>
+                                <button class="bg-primary text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
+                                    Select Image
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="categories-section" class="bg-white border border-border rounded p-6">
+                            <h3 class="text-lg font-semibold text-text mb-4">Categories</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 text-primary focus:ring-primary">
+                                    <span class="text-text">Technology</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 text-primary focus:ring-primary">
+                                    <span class="text-text">Web Development</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 text-primary focus:ring-primary">
+                                    <span class="text-text">Design</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-3 text-primary focus:ring-primary">
+                                    <span class="text-text">Business</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const titleInput = document.querySelector('#title-section input');
+            const slugInput = document.querySelector('#slug-section input');
+            
+            titleInput.addEventListener('input', function() {
+                const slug = this.value.toLowerCase()
+                    .replace(/[^a-z0-9 -]/g, '')
+                    .replace(/\s+/g, '-')
+                    .replace(/-+/g, '-');
+                slugInput.value = slug;
+            });
+
+            const tagInput = document.querySelector('#tags-section input');
+            const tagContainer = document.querySelector('#tags-section .flex');
+            
+            tagInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && this.value.trim()) {
+                    e.preventDefault();
+                    const tag = document.createElement('span');
+                    tag.className = 'bg-primary text-white px-3 py-1 rounded text-sm flex items-center';
+                    tag.innerHTML = `${this.value.trim()} <i class="fa-solid fa-times ml-2 cursor-pointer"></i>`;
+                    tagContainer.insertBefore(tag, this);
+                    this.value = '';
+                    
+                    tag.querySelector('i').addEventListener('click', function() {
+                        tag.remove();
+                    });
+                }
+            });
+
+            document.querySelectorAll('#tags-section .fa-times').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

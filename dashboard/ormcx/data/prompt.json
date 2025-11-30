@@ -1,0 +1,5 @@
+{
+    "prompt": "Analiza las siguientes reseñas de clientes y proporciona un análisis completo de ORM+CX que incluya:\n\n1. MÉTRICAS CUANTITATIVAS:\n   - Calificación promedio y distribución de estrellas\n   - Volumen total de reseñas analizadas\n   - Tendencias temporales de calificaciones\n   - Porcentajes de sentimiento (positivo, neutral, negativo)\n\n2. ANÁLISIS CUALITATIVO:\n   - Temas y palabras clave más mencionados\n   - Puntos fuertes destacados por los clientes\n   - Áreas de mejora identificadas\n   - Patrones en los comentarios\n\n3. INSIGHTS DE CLIENTE:\n   - Perfil del cliente tipo\n   - Factores que impulsan la satisfacción\n   - Causas de insatisfacción\n   - Expectativas vs. realidad\n\n4. RECOMENDACIONES ESTRATÉGICAS:\n   - Acciones inmediatas para mejorar experiencia\n   - Iniciativas de mediano plazo\n   - Estrategias de gestión de reputación\n   - Oportunidades de crecimiento\n\nPresenta los resultados en formato estructurado con métricas claras, gráficos descriptivos y recomendaciones accionables.",
+    "updated_at": "2024-11-25 21:53:00",
+    "updated_by": "system"
+}

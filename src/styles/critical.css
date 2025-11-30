@@ -1,0 +1,364 @@
+/* Critical CSS for above-the-fold content - Header & Hero */
+
+/* Reset and Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  color: #4A4A4A;
+  line-height: 1.6;
+}
+
+/* Header Critical Styles */
+.header {
+  position: fixed;
+  width: 100%;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid #f3f4f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header .flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5rem;
+}
+
+.header .logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.header .logo img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  margin-right: 0.75rem;
+}
+
+.header .logo span {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #004AAD;
+  letter-spacing: -0.025em;
+}
+
+.header .nav-desktop {
+  display: none;
+}
+
+.header .nav-desktop a {
+  color: #4A4A4A;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+}
+
+.header .nav-desktop a:hover {
+  color: #004AAD;
+}
+
+.header .cta-button {
+  background: #004AAD;
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 74, 173, 0.3);
+  transition: all 0.3s ease;
+}
+
+.header .cta-button:hover {
+  background: #003885;
+  transform: translateY(-0.25rem);
+}
+
+.header .mobile-menu-button {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+/* Hero Critical Styles */
+.hero {
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+  background: linear-gradient(to bottom, rgba(0, 74, 173, 0.05), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(0, 196, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(3rem);
+  margin-right: -10rem;
+  margin-top: -10rem;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(0, 74, 173, 0.1);
+  border-radius: 50%;
+  filter: blur(3rem);
+  margin-left: -10rem;
+  margin-bottom: -10rem;
+}
+
+.hero .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.hero .grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero .text-center {
+  text-align: center;
+}
+
+.hero .badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #004AAD;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.hero .badge .pulse {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #00C4FF;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1.5rem 0;
+  color: #111827;
+}
+
+.hero .gradient-text {
+  background: linear-gradient(to right, #004AAD, #00C4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero .description {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin: 0 0 2rem 0;
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+.hero .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero .primary-button {
+  background: #004AAD;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 74, 173, 0.2);
+  transition: all 0.3s ease;
+}
+
+.hero .primary-button:hover {
+  background: #003885;
+  transform: translateY(-0.25rem);
+}
+
+.hero .secondary-button {
+  background: white;
+  color: #004AAD;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #004AAD;
+  transition: all 0.3s ease;
+}
+
+.hero .secondary-button:hover {
+  background: #f9fafb;
+}
+
+.hero .benefits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.hero .benefit {
+  display: flex;
+  align-items: center;
+}
+
+.hero .benefit .check {
+  color: #38B000;
+  margin-right: 0.5rem;
+}
+
+/* Loading States */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .header .nav-desktop {
+    display: flex;
+  }
+  
+  .header .mobile-menu-button {
+    display: none;
+  }
+  
+  .hero .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .hero .text-center {
+    text-align: left;
+  }
+  
+  .hero .buttons {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero h1 {
+    font-size: 4rem;
+  }
+  
+  .hero .container {
+    padding: 0 2rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background: rgba(18, 18, 18, 0.95);
+    border-bottom-color: #374151;
+  }
+  
+  .header .logo span {
+    color: #00C4FF;
+  }
+  
+  .header .nav-desktop a {
+    color: #E0E0E0;
+  }
+  
+  .header .nav-desktop a:hover {
+    color: #00C4FF;
+  }
+  
+  .hero {
+    background: linear-gradient(to bottom, rgba(18, 18, 18, 0.5), transparent);
+  }
+  
+  .hero h1 {
+    color: white;
+  }
+  
+  .hero .description {
+    color: #9ca3af;
+  }
+  
+  .hero .benefits {
+    color: #9ca3af;
+  }
+  
+  .hero .secondary-button {
+    background: #1f2937;
+    color: #00C4FF;
+    border-color: #00C4FF;
+  }
+  
+  .hero .secondary-button:hover {
+    background: #374151;
+  }
+}

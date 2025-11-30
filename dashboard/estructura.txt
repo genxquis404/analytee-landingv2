@@ -1,0 +1,95 @@
+Listado de rutas de carpetas
+El número de serie del volumen es 7E92-6B46
+D:.
+|   .env
+|   .env.example
+|   .gitkeep
+|   .htaccess
+|   auth.php
+|   dashboard.html
+|   dashboard.zip
+|   db.php
+|   env-loader.php
+|   estructura.txt
+|   index.php
+|   layout.php
+|   login.php
+|   logout.php
+|   migrate_passwords.php
+|   README.md
+|   security-config.php
+|   security.log
+|   security.php
+|   test_auth.php
+|   test_security.php
+|   test_session.php
+|   
++---blog
+|   |   .htaccess
+|   |   create.html
+|   |   create.php
+|   |   delete.php
+|   |   edit.php
+|   |   index.php
+|   |   store.php
+|   |   update.php
+|   |   view.php
+|   |   
+|   +---data
+|   |       posts.json
+|   |       
+|   \---sql
+|           create_tables.sql
+|           
++---faq
+|   |   create.php
+|   |   delete.php
+|   |   edit.php
+|   |   index.php
+|   |   store.php
+|   |   update.php
+|   |   
+|   \---data
+|           faqs.json
+|           
++---ormcx
+|   |   config.php
+|   |   index.php
+|   |   prompt.php
+|   |   README_CONFIG.md
+|   |   save_config.php
+|   |   save_prompt.php
+|   |   test_config.php
+|   |   test_prompt.php
+|   |   
+|   \---data
+|           prompt.json
+|           settings.json
+|           
+\---views
+    +---api
+    |       settings.php
+    |       
+    +---blog
+    |       categories.php
+    |       create.php
+    |       edit.php
+    |       list.php
+    |       tags.php
+    |       
+    +---dashboard
+    |       overview.php
+    |       
+    +---faq
+    |       create.php
+    |       edit.php
+    |       list.php
+    |       
+    +---ormcx
+    |       config.php
+    |       dashboard.php
+    |       prompt.php
+    |       
+    \---system
+            not-found.php
+            

@@ -1,0 +1,71 @@
+ate; ?></span>
+                                    <?php endif; ?>
+                                    <span><i class="fa-regular fa-clock mr-1"></i> Lectura</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+
+            <?php if (count($posts) > 4): ?>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <?php 
+                $secondary_posts = array_slice($posts, 4, 2); // Los siguientes 2 posts
+                foreach ($secondary_posts as $index => $post): 
+                    $image_path = '../dashboard/blog/uploads/' . $post['image'];
+                    $fallback_images = [
+                        'https://storage.googleapis.com/uxpilot-auth.appspot.com/ce6cd577f4-7cc681d912741acd8f42.png',
+                        'https://storage.googleapis.com/uxpilot-auth.appspot.com/b735a76f6b-934ee96320ae79cad333.png'
+                    ];
+                    $post_image = file_exists($image_path) ? $image_path : $fallback_images[$index % 2];
+                ?>
+                <div class="blog-card h-[380px] cursor-pointer" onclick="window.location.href='/blog-post.php?id=<?php echo $post['id']; ?>'">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="<?php echo $post_image; ?>" alt="<?php echo htmlspecialchars($post['title']); ?>" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <span class="px-3 py-1 bg-primary/90 text-white text-xs font-bold rounded-full mb-3 self-start"><?php echo strtoupper(htmlspecialchars($post['category'])); ?></span>
+                            <h3 class="blog-title text-2xl font-bold text-white mb-3 leading-tight">
+                                <?php echo htmlspecialchars($post['title']); ?>
+                            </h3>
+                            <p class="text-white/80 text-sm mb-4">
+                                <?php echo htmlspecialchars($post['excerpt']); ?>
+                            </p>
+                            <div class="flex items-center justify-between text-white/70 text-xs">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> <?php echo date('d M Y', strtotime($post['created_at'])); ?></span>
+                                <span><i class="fa-regular fa-clock mr-1"></i> <?php echo htmlspecialchars($post['reading_time']); ?> min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+
+            <?php if (count($posts) > 6): ?>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <?php 
+                $tertiary_posts = array_slice($posts, 6, 3); // Los siguientes 3 posts
+                foreach ($tertiary_posts as $index => $post): 
+                    $image_path = '../dashboard/blog/uploads/' . $post['image'];
+                    $fallback_images = [
+                        'https://storage.googleapis.com/uxpilot-auth.appspot.com/c9b5102be7-fd557db96a4230709754.png',
+                        'https://storage.googleapis.com/uxpilot-auth.appspot.com/58322bc037-4f360d4ebd542eb634dd.png',
+                        'https://storage.googleapis.com/uxpilot-auth.appspot.com/3eccbb46ce-e8314103389d9af69286.png'
+                    ];
+                    $post_image = file_exists($image_path) ? $image_path : $fallback_images[$index % 3];
+                ?>
+                <div class="blog-card h-[360px] cursor-pointer" onclick="window.location.href='/blog-post.php?id=<?php echo $post['id']; ?>'">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="<?php echo $post_image; ?>" alt="<?php echo htmlspecialchars($post['title']); ?>" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <span class="px-3 py-1 bg-danger/90 text-white text-xs font-bold rounded-full mb-3 self-start"><?php echo strtoupper(htmlspecialchars($post['category'])); ?></span>
+                            <h3 class="blog-title text-xl font-bold text-white mb-3 leading-tight">
+                                <?php echo htmlspecialchars($post['title']); ?>
+                            </h3>
+                            <div class="flex items-center justify-between text-white/70 text-xs mt-2">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> <?php echo date('d M', strtotime($post['created_at'])); ?></span>
+                                <span><i class="fa-regular fa-clock mr-1">

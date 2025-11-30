@@ -1,0 +1,76 @@
+t, positive corporate culture" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-5">
+                            <span class="px-2 py-1 bg-primary/90 text-white text-xs font-bold rounded-full mb-2 self-start">CULTURA</span>
+                            <h3 class="blog-title text-lg font-bold text-white mb-2 leading-tight">
+                                Construyendo una Cultura Customer-Centric
+                            </h3>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-solid fa-eye mr-1"></i> 1.5k vistas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog-grid-industry" class="py-20 bg-neutral text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Insights por Industria</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Contenido especializado según tu sector de negocio
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="blog-card h-[400px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/1b34a02f32-a5c427cb2653504d782e.png" alt="luxury hotel lobby with modern design, hospitality industry, elegant architecture" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <i class="fa-solid fa-hotel text-secondary text-xl"></i>
+                                <span class="text-secondary font-bold text-sm uppercase tracking-wide">Hostelería</span>
+                            </div>
+                            <h3 class="blog-title text-2xl font-bold text-white mb-3 leading-tight">
+                                Gestión de Reseñas en Temporada Alta
+                            </h3>
+                            <p class="text-white/80 text-sm mb-4">
+                                Estrategias específicas para hoteles y restaurantes durante períodos de alta demanda.
+                            </p>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 20 Feb 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card h-[400px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/47ae3dcf80-46eecf4f72b456d95eb0.png" alt="modern bank interior with customers and tellers, financial services, professional banking environment" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <i class="fa-solid fa-building-columns text-secondary text-xl"></i>
+                                <span class="text-secondary font-bold text-sm uppercase tracking-wide">Banca & Finanzas</span>
+                            </div>
+                            <h3 class="blog-title text-2xl font-bold text-white mb-3 leading-tight">
+                                Compliance y Gestión de Quejas Financieras
+                            </h3>
+                            <p class="text-white/80 text-sm mb-4">
+                                Cómo manejar feedback sensible cumpliendo regulaciones del sector.
+                            </p>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 18 Feb 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card h-[400px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/61397d13ea-ce0995607a4e0f00e3b9.png" alt="medical clinic waiting room with patients, healthcare industry, clean clinical environment" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-co

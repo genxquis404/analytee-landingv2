@@ -1,0 +1,90 @@
+<!-- START SECTION: header -->
+<header id="header" role="banner" class="fixed w-full z-50 bg-white/95 dark:bg-[#121212]/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 shadow-sm">
+    <nav aria-label="Navegación principal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex-shrink-0 flex items-center cursor-pointer">
+                <img src="/public/assets/logo.png" alt="Logo de Analytee" class="w-10 h-10 object-contain mr-3" loading="lazy" decoding="async" width="40" height="40" />
+                <span class="font-bold text-2xl text-[#004AAD] dark:text-[#00C4FF] tracking-tight">Analytee</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#sobre-nosotros" class="text-[#4A4A4A] dark:text-[#E0E0E0] hover:text-[#004AAD] dark:hover:text-[#00C4FF] font-medium transition-colors" data-i18n="nosotros">Nosotros</a>
+                <a href="#methodology" class="text-[#4A4A4A] dark:text-[#E0E0E0] hover:text-[#004AAD] dark:hover:text-[#00C4FF] font-medium transition-colors" data-i18n="metodologia">Metodología</a>
+                <a href="#cases" class="text-[#4A4A4A] dark:text-[#E0E0E0] hover:text-[#004AAD] dark:hover:text-[#00C4FF] font-medium transition-colors" data-i18n="casos-exito">Casos de Éxito</a>
+                <a href="#contact" class="text-[#4A4A4A] dark:text-[#E0E0E0] hover:text-[#004AAD] dark:hover:text-[#00C4FF] font-medium transition-colors" data-i18n="contacto">Contacto</a>
+            </div>
+
+            <!-- CTA y Controles -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#free-analysis" class="bg-[#004AAD] hover:bg-[#003885] text-white px-6 py-2.5 rounded-full font-semibold text-sm shadow-lg shadow-[#004AAD]/30 transition-all duration-300 hover:-translate-y-1" data-i18n="header_cta_free_analysis">
+                    Solicita Análisis Gratuito
+                </a>
+                
+                <!-- Language Selector -->
+                <div class="lang-selector-desktop flex items-center gap-2">
+                    <button class="btn-lang active-lang text-xs font-semibold text-slate-700 dark:text-white transition-colors"
+                            data-lang="es" aria-label="Cambiar idioma a español">
+                        ES
+                    </button>
+                    <span class="opacity-50 dark:text-[#E0E0E0]">|</span>
+                    <button class="btn-lang text-xs font-semibold text-slate-700 dark:text-white opacity-50 transition-colors"
+                            data-lang="en" aria-label="Change language to English">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300 ease-in-out transform" aria-label="Alternar tema">
+                    <i class="fa-solid fa-sun" id="sun-icon"></i>
+                    <i class="fa-solid fa-moon hidden" id="moon-icon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <div class="md:hidden flex items-center space-x-2">
+                <!-- Language Selector Mobile -->
+                <div class="lang-selector-mobile flex items-center gap-2">
+                    <button class="btn-lang active-lang text-xs font-semibold text-slate-700 dark:text-white transition-colors"
+                            data-lang="es" aria-label="Cambiar idioma a español">
+                        ES
+                    </button>
+                    <span class="opacity-50 dark:text-[#E0E0E0]">|</span>
+                    <button class="btn-lang text-xs font-semibold text-slate-700 dark:text-white opacity-50 transition-colors"
+                            data-lang="en" aria-label="Change language to English">
+                        EN
+                    </button>
+                </div>
+                
+                <button id="mobile-menu-button" aria-label="Abrir menú de navegación"
+                        class="p-2 rounded-lg text-slate-800 dark:text-[#E0E0E0] focus:outline-none">
+                    <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 block" fill="none"
+                         viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none"
+                         viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- END SECTION: header -->
+
+<!-- START SECTION: mobile-menu -->
+<div id="mobile-menu"
+     class="flex flex-col gap-4 p-6 bg-white dark:bg-[#1E1E1E] shadow-lg text-slate-800 dark:text-[#E0E0E0] hidden md:hidden">
+    <a href="#sobre-nosotros" class="hover:text-[#004AAD] dark:hover:text-[#00C4FF] transition" data-i18n="nosotros">Nosotros</a>
+    <a href="#methodology" class="hover:text-[#004AAD] dark:hover:text-[#00C4FF] transition" data-i18n="metodologia">Metodología</a>
+    <a href="#cases" class="hover:text-[#004AAD] dark:hover:text-[#00C4FF] transition" data-i18n="casos-exito">Casos de Éxito</a>
+    <a href="#contact" class="hover:text-[#004AAD] dark:hover:text-[#00C4FF] transition" data-i18n="contacto">Contacto</a>
+    <a href="#free-analysis" class="bg-[#004AAD] dark:bg-[#004AAD] text-white px-6 py-2.5 rounded-full hover:bg-[#003885] transition font-medium text-center" data-i18n="mobile_cta_free_analysis">
+        Solicita Análisis Gratuito
+    </a>
+</div>
+<!-- END SECTION: mobile-menu -->

@@ -1,0 +1,120 @@
+{
+  "url": "https://analytee.com",
+  "timestamp": "2025-11-27T16:29:29.006Z",
+  "mobile": {
+    "score": 44,
+    "accessibility": 0,
+    "best_practices": 0,
+    "seo": 0,
+    "metrics": {
+      "FCP": "4.8 s",
+      "LCP": "16.2 s",
+      "CLS": "0",
+      "TBT": "580 ms",
+      "INP": null,
+      "SpeedIndex": "7.5 s"
+    },
+    "opportunities": [
+      {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "score": 0,
+        "savingsMs": 5170,
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/)."
+      },
+      {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/)."
+      },
+      {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/)."
+      },
+      {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/)."
+      },
+      {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/)."
+      },
+      {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "score": 0.5,
+        "savingsMs": 0,
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/)."
+      }
+    ]
+  },
+  "desktop": {
+    "score": 65,
+    "accessibility": 0,
+    "best_practices": 0,
+    "seo": 0,
+    "metrics": {
+      "FCP": "1.0 s",
+      "LCP": "1.4 s",
+      "CLS": "0.002",
+      "TBT": "960 ms",
+      "INP": null,
+      "SpeedIndex": "1.6 s"
+    },
+    "opportunities": [
+      {
+        "id": "redirects",
+        "title": "Avoid multiple page redirects",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/)."
+      },
+      {
+        "id": "unminified-javascript",
+        "title": "Minify JavaScript",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/)."
+      },
+      {
+        "id": "unminified-css",
+        "title": "Minify CSS",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/)."
+      },
+      {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "score": 0.5,
+        "savingsMs": 0,
+        "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/)."
+      },
+      {
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "score": 0,
+        "savingsMs": 0,
+        "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/)."
+      },
+      {
+        "id": "server-response-time",
+        "title": "Initial server response time was short",
+        "score": 1,
+        "savingsMs": 0,
+        "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/)."
+      }
+    ]
+  }
+}

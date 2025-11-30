@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "id": "case1",
+      "category": "Hostelería",
+      "title": "Cadena Hotelera \"VistaMar\"",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80",
+      "metrics": [
+        {
+          "value": "+15%",
+          "label": "NPS Score",
+          "color": "#38B000"
+        },
+        {
+          "value": "-40%",
+          "label": "Quejas Recurrentes",
+          "color": "#004AAD"
+        },
+        {
+          "value": "4.8",
+          "label": "Rating Google",
+          "color": "#4A4A4A"
+        }
+      ],
+      "testimonial": "Analytee nos permitió identificar que el 'Check-in lento' era la causa del 60% de nuestras reseñas negativas. Implementamos cambios operativos y el impacto fue inmediato.",
+      "author": {
+        "name": "Carlos M.",
+        "role": "Director de Operaciones",
+        "avatar": "https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg"
+      },
+      "results": {
+        "improvement": "60% reducción en quejas",
+        "timeframe": "3 meses",
+        "satisfaction": "4.8/5.0 rating"
+      }
+    },
+    {
+      "id": "case2",
+      "category": "Banca Retail",
+      "title": "Banco Futuro",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1415&q=80",
+      "metrics": [
+        {
+          "value": "24h",
+          "label": "Tiempo Respuesta",
+          "color": "#38B000"
+        },
+        {
+          "value": "98%",
+          "label": "Tasa Respuesta",
+          "color": "#004AAD"
+        },
+        {
+          "value": "+22%",
+          "label": "Conversión",
+          "color": "#4A4A4A"
+        }
+      ],
+      "testimonial": "La capacidad de segmentar reseñas por sucursal nos dio una visión granular que ningún otro software nos ofrecía. Esencial para nuestra estrategia CX.",
+      "author": {
+        "name": "Ana P.",
+        "role": "Directora de Marketing",
+        "avatar": "https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg"
+      },
+      "results": {
+        "improvement": "98% tasa de respuesta",
+        "timeframe": "6 meses",
+        "satisfaction": "+22% conversión"
+      }
+    }
+  ],
+  "logos": [
+    {
+      "id": "logo1",
+      "name": "Partner",
+      "icon": "fa-brands fa-google",
+      "text": "Partner"
+    },
+    {
+      "id": "logo2",
+      "name": "BankCorp",
+      "icon": "fa-solid fa-building-columns",
+      "text": "BankCorp"
+    },
+    {
+      "id": "logo3",
+      "name": "LuxuryStays",
+      "icon": "fa-solid fa-hotel",
+      "text": "LuxuryStays"
+    },
+    {
+      "id": "logo4",
+      "name": "GastroGroup",
+      "icon": "fa-solid fa-utensils",
+      "text": "GastroGroup"
+    },
+    {
+      "id": "logo5",
+      "name": "AeroTravel",
+      "icon": "fa-solid fa-plane",
+      "text": "AeroTravel"
+    }
+  ],
+  "industries": [
+    {
+      "id": "hospitality",
+      "name": "Hostelería",
+      "icon": "fa-solid fa-hotel",
+      "color": "#004AAD"
+    },
+    {
+      "id": "banking",
+      "name": "Banca Retail",
+      "icon": "fa-solid fa-building-columns",
+      "color": "#004AAD"
+    },
+    {
+      "id": "retail",
+      "name": "Retail",
+      "icon": "fa-solid fa-store",
+      "color": "#004AAD"
+    },
+    {
+      "id": "healthcare",
+      "name": "Salud",
+      "icon": "fa-solid fa-hospital",
+      "color": "#004AAD"
+    },
+    {
+      "id": "services",
+      "name": "Servicios Profesionales",
+      "icon": "fa-solid fa-briefcase",
+      "color": "#004AAD"
+    }
+  ],
+  "benefits": [
+    {
+      "id": "benefit1",
+      "text": "Sin tarjeta de crédito",
+      "icon": "fa-solid fa-credit-card"
+    },
+    {
+      "id": "benefit2",
+      "text": "Resultados en 24h",
+      "icon": "fa-solid fa-clock"
+    },
+    {
+      "id": "benefit3",
+      "text": "+500 Empresas Analizadas",
+      "icon": "fa-solid fa-chart-line"
+    }
+  ]
+}

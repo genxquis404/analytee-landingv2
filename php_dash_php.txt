@@ -1,0 +1,17 @@
+<?php
+require_once __DIR__ . '/../auth.php';
+require_once __DIR__ . '/../db.php';
+
+$posts = [];
+try {
+    $query = "SELECT p.id, p.title, p.slug, p.status, p.created_at, c.name AS category 
+              FROM posts p 
+              LEFT JOIN categories c ON p.category_id = c.id 
+              ORDER BY p.created_at DESC";
+    $stmt = $pdo->prepare($query);
+    $stmt->execute();
+    $posts = $stmt->fetchAll();
+} catch (PDOException $e) {
+    $posts = [];
+}
+?>

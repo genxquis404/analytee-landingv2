@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytee - Gestión Inteligente de Reputación Online con IA</title>
+    <meta name="description" content="Plataforma líder en gestión de reputación online. Analiza más de 50 fuentes en tiempo real, responde automáticamente con IA y mejora tu imagen de marca.">
+    
+    <!-- Critical CSS Inline -->
+    <style>
+        /* Critical CSS for Header and Hero */
+        :root{--color-primary:#004AAD;--color-secondary:#00C4FF;--color-accent:#FF8A00;--color-success:#38B000;--color-dark:#1E1E1E;--color-gray:#4A4A4A}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;color:#333;background-color:#fff}.header{position:fixed;top:0;left:0;width:100%;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.1)}.header-container{max-width:1280px;margin:0 auto;padding:0 1rem;display:flex;justify-content:space-between;align-items:center;height:64px}.logo{display:flex;align-items:center;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--color-primary)}.logo img{width:32px;height:32px;margin-right:.5rem}.nav{display:flex;align-items:center;gap:2rem}.nav-link{color:#4b5563;text-decoration:none;font-weight:500;transition:color .3s}.nav-link:hover{color:var(--color-primary)}.btn-primary{background:var(--color-primary);color:#fff;padding:.75rem 1.5rem;border-radius:.5rem;text-decoration:none;font-weight:600;transition:all .3s}.btn-primary:hover{background:#003885;transform:translateY(-2px)}.hero{padding:6rem 0 2rem;background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%)}.hero-container{max-width:1280px;margin:0 auto;padding:0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}.hero-content h1{font-size:3rem;font-weight:800;line-height:1.2;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--color-primary),var(--color-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero-content p{font-size:1.25rem;color:#6b7280;margin-bottom:2rem}.hero-buttons{display:flex;gap:1rem}.hero-image{text-align:center}.hero-image img{width:100%;max-width:500px;height:auto;border-radius:1rem;box-shadow:0 20px 40px rgba(0,0,0,.1)}.mobile-menu-toggle{display:none}@media (max-width:768px){.nav{display:none}.mobile-menu-toggle{display:block}.hero-container{grid-template-columns:1fr;gap:2rem}.hero-content h1{font-size:2rem}.hero-content p{font-size:1rem}}
+    </style>
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/public/assets/logo.png" as="image">
+    <link rel="preload" href="/public/assets/hero.png" as="image" fetchpriority="high">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://analytee.com/">
+    <meta name="author" content="Analytee">
+    <meta name="keywords" content="gestión reputación online, ORM, análisis reseñas, IA, monitorización marca">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Analytee - Gestión Inteligente de Reputación Online con IA">
+    <meta property="og:description" content="Plataforma líder en gestión de reputación online. Analiza más de 50 fuentes en tiempo real, responde automáticamente con IA y mejora tu imagen de marca.">
+    <meta property="og:url" content="https://analytee.com/">
+    <meta property="og:site_name" content="Analytee">
+    <meta property="og:image" content="https://analytee.com/public/assets/hero.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_ES">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Analytee - Gestión Inteligente de Reputación Online con IA">
+    <meta name="twitter:description" content="Plataforma líder en gestión de reputación online. Analiza más de 50 fuentes en tiempo real, responde automáticamente con IA y mejora tu imagen de marca.">
+    <meta name="twitter:image" content="https://analytee.com/public/assets/hero.png">
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/x-icon" href="/public/assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/public/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/public/assets/favicon-16x16.png">
+    <link rel="manifest" href="/public/assets/site.webmanifest">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- External CSS (Non-critical) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Analytee",
+        "description": "Plataforma líder en gestión de reputación online y análisis de experiencia de cliente impulsada por IA",
+        "url": "https://analytee.com",
+        "logo": "https://analytee.com/public/assets/logo.png",
+        "image": "https://analytee.com/public/assets/hero.png",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "ES"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "availableLanguage": "Spanish"
+        },
+        "sameAs": [
+            "https://www.linkedin.com/company/analytee",
+            "https://twitter.com/analytee"
+        ]
+    }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header Component -->
+    <header class="header" role="banner">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="Analytee - Inicio">
+                <img src="/public/assets/logo.png" alt="Logo Analytee" width="32" height="32" loading="lazy" decoding="async">
+                <span>Analytee</span>
+            </a>
+            
+            <nav class="nav" role="navigation" aria-label="Navegación principal">
+                <a href="#features" class="nav-link">Características</a>
+                <a href="#cases" class="nav-link">Casos de Éxito</a>
+                <a href="#methodology" class="nav-link">Metodología</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#free-analysis" class="btn-primary">Análisis Gratuito</a>
+            </nav>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Component -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 id="hero-title">
+                        Transforma tu Reputación Online con <span class="text-gradient">Inteligencia Artificial</span>
+                    </h1>
+                    <p>
+                        Analiza más de 50 fuentes en tiempo real, responde automáticamente a reseñas negativas y mejora tu imagen de marca con nuestra plataforma impulsada por IA.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#free-analysis" class="btn-primary">
+                            <i class="fas fa-chart-line mr-2"></i>
+                            Obtener Análisis Gratuito
+                        </a>
+                        <a href="#cases" class="btn-secondary">
+                            <i class="fas fa-play-circle mr-2"></i>
+                            Ver Demo
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="/public/assets/hero.png" alt="Dashboard de Analytee - Gestión de Reputación Online" width="500" height="400" fetchpriority="high" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <!-- Include Components -->
+        <!-- Components will be included here via server-side includes or build process -->
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Preguntas Frecuentes</h2>
+                    <p class="text-gray-600 text-lg">Resuelve tus dudas sobre Analytee</p>
+                </div>
+                <div id="faq-container" class="space-y-4">
+                    <p class="text-center text-gray-500">Cargando FAQs...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="footer" role="contentinfo">
+        <div class="container mx-auto px-4">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="flex items-center mb-4">
+                        <img src="/public/assets/logo.png" alt="Logo Analytee" width="32" height="32" loading="lazy" decoding="async">
+                        <span class="font-bold text-xl">Analytee</span>
+                    </div>
+                    <p>Plataforma líder en gestión de reputación online impulsada por IA.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Producto</h4>
+                    <ul>
+                        <li><a href="#features">Características</a></li>
+                        <li><a href="#cases">Casos de Uso</a></li>
+                        <li><a href="#methodology">Metodología</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="politica-privacidad.html">Privacidad</a></li>
+                        <li><a href="terminos-condiciones.html">Términos</a></li>
+                        <li><a href="politica-cookies.html">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Analytee Inc. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner Component -->
+    <div id="cookie-banner"></div>
+
+    <!-- Scripts -->
+
+    <script src="/src/scripts/main.js" defer></script>    <script src="/src/scripts/lazyload.js" defer></script>
+    <script src="/src/scripts/cookies.js" defer></script>
+    <script src="/src/scripts/analytics.js" defer></script>
+    
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="/src/styles/global.css" media="print" onload="this.media='all'">
+    
+    <!-- Noscript fallback -->
+    <noscript>
+        <link rel="stylesheet" href="/src/styles/global.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
+</body>
+</html>

@@ -1,0 +1,77 @@
+</i> <?php echo htmlspecialchars($post['reading_time']); ?> min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+            <?php else: ?>
+            <div class="text-center py-12">
+                <i class="fa-solid fa-newspaper text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-600 mb-2">No hay artículos publicados aún</h3>
+                <p class="text-gray-500">Pronto encontrarás contenido interesante aquí.</p>
+            </div>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <section id="blog-grid-secondary" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center mb-12">
+                <i class="fa-solid fa-fire text-warning text-2xl mr-3"></i>
+                <h2 class="text-3xl font-bold text-gray-900">Más Populares del Mes</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="blog-card h-[340px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/c5a044ac3e-868cf543ba004ad5cc82.png" alt="retail store employee helping customer with smile, excellent customer service, bright retail environment" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-5">
+                            <span class="px-2 py-1 bg-warning/90 text-white text-xs font-bold rounded-full mb-2 self-start">RETAIL</span>
+                            <h3 class="blog-title text-lg font-bold text-white mb-2 leading-tight">
+                                Retail: Mejora tu Reputación en 30 Días
+                            </h3>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-solid fa-eye mr-1"></i> 2.3k vistas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card h-[340px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/8db6f73802-f955c2f502f8cfe6e018.png" alt="automated chatbot interface on smartphone, AI customer support, modern tech illustration" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-5">
+                            <span class="px-2 py-1 bg-secondary/90 text-primary text-xs font-bold rounded-full mb-2 self-start">AUTOMATIZACIÓN</span>
+                            <h3 class="blog-title text-lg font-bold text-white mb-2 leading-tight">
+                                Chatbots vs Respuestas Humanas: Qué Funciona
+                            </h3>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-solid fa-eye mr-1"></i> 1.9k vistas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card h-[340px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/552e4a87ec-fd513ddc835cab96e62f.png" alt="google maps interface showing business location and reviews, mobile app screenshot, clean UI" />
+                        <div class="blog-overlay"></div>
+                        <div class="absolute inset-0 flex flex-col justify-end p-5">
+                            <span class="px-2 py-1 bg-success/90 text-white text-xs font-bold rounded-full mb-2 self-start">GOOGLE</span>
+                            <h3 class="blog-title text-lg font-bold text-white mb-2 leading-tight">
+                                Optimiza tu Perfil de Google Business 2024
+                            </h3>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-solid fa-eye mr-1"></i> 1.7k vistas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card h-[340px] cursor-pointer">
+                    <div class="relative h-full w-full">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/83edfece68-35f9a7ddd7243c44f1f5.png" alt="team celebrating success in office, business achievemen

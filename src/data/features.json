@@ -1,0 +1,127 @@
+{
+  "painPoints": [
+    {
+      "id": "pain1",
+      "title": "Puntos Ciegos Operativos",
+      "description": "Sin análisis de datos, no sabes realmente por qué los clientes se quejan. ¿Es el servicio? ¿El producto? ¿El precio? Adivinar sale caro.",
+      "icon": "fa-solid fa-eye-slash",
+      "color": "#E71D36",
+      "bgColor": "red-50",
+      "darkBgColor": "red-900/20"
+    },
+    {
+      "id": "pain2",
+      "title": "Gestión Reactiva y Lenta",
+      "description": "Responder reseñas días tarde daña tu imagen. La falta de alertas en tiempo real permite que una crisis pequeña se convierta en un desastre de PR.",
+      "icon": "fa-solid fa-clock",
+      "color": "#FF8A00",
+      "bgColor": "orange-50",
+      "darkBgColor": "orange-900/20"
+    },
+    {
+      "id": "pain3",
+      "title": "Pérdida de Oportunidades",
+      "description": "Cada reseña negativa sin resolver es un cliente perdido para siempre. Y peor aún, disuade a cientos de potenciales clientes que te buscan en Google.",
+      "icon": "fa-solid fa-chart-line-down",
+      "color": "#004AAD",
+      "bgColor": "blue-50",
+      "darkBgColor": "blue-900/20"
+    }
+  ],
+  "methodology": [
+    {
+      "id": "step1",
+      "number": "01",
+      "title": "Recolección & Análisis",
+      "description": "Conectamos con tu perfil de Google Business y extraemos años de histórico. Nuestra IA categoriza cada mención por tema (precio, atención, limpieza, etc.).",
+      "features": [
+        "Scraping seguro de datos",
+        "NLP (Procesamiento de Lenguaje Natural)"
+      ],
+      "icon": "fa-solid fa-database"
+    },
+    {
+      "id": "step2",
+      "number": "02",
+      "title": "Diagnóstico Semáforo",
+      "description": "Visualiza al instante qué áreas de tu negocio están en Verde (Éxito), Naranja (Alerta) o Rojo (Crítico).",
+      "features": [
+        "Matriz de Impacto vs Urgencia",
+        "Detección de anomalías"
+      ],
+      "icon": "fa-solid fa-traffic-light"
+    },
+    {
+      "id": "step3",
+      "number": "03",
+      "title": "Plan de Acción",
+      "description": "No solo te damos datos, te damos soluciones. Recibe un informe con pasos concretos para revertir tendencias negativas y potenciar lo positivo.",
+      "features": [
+        "Recomendaciones operativas",
+        "Plantillas de respuesta IA"
+      ],
+      "icon": "fa-solid fa-clipboard-list"
+    }
+  ],
+  "dashboard": [
+    {
+      "id": "feature1",
+      "title": "Análisis de Tendencias",
+      "description": "Detecta picos de insatisfacción antes de que se vuelvan virales.",
+      "icon": "fa-solid fa-chart-area",
+      "color": "#004AAD",
+      "bgColor": "blue-100",
+      "darkBgColor": "blue-900/20"
+    },
+    {
+      "id": "feature2",
+      "title": "Categorización Automática",
+      "description": "IA etiqueta reseñas por temas: \"Precio\", \"Calidad\", \"Personal\", etc.",
+      "icon": "fa-solid fa-tags",
+      "color": "#38B000",
+      "bgColor": "green-100",
+      "darkBgColor": "green-900/20"
+    },
+    {
+      "id": "feature3",
+      "title": "Alertas Inteligentes",
+      "description": "Recibe notificaciones instantáneas cuando una reseña crítica requiere atención.",
+      "icon": "fa-solid fa-bell",
+      "color": "#FF8A00",
+      "bgColor": "orange-100",
+      "darkBgColor": "orange-900/20"
+    }
+  ],
+  "sentimentCategories": [
+    {
+      "id": "positive",
+      "name": "Sentimiento Positivo",
+      "percentage": "84%",
+      "color": "#38B000",
+      "bgColor": "green-50",
+      "darkBgColor": "green-900/20",
+      "borderColor": "green-100",
+      "darkBorderColor": "green-800"
+    },
+    {
+      "id": "moderate",
+      "name": "Riesgo Moderado",
+      "percentage": "12%",
+      "color": "#FF8A00",
+      "bgColor": "orange-50",
+      "darkBgColor": "orange-900/20",
+      "borderColor": "orange-100",
+      "darkBorderColor": "orange-800"
+    },
+    {
+      "id": "critical",
+      "name": "Crítico",
+      "percentage": "4%",
+      "color": "#E71D36",
+      "bgColor": "red-50",
+      "darkBgColor": "red-900/20",
+      "borderColor": "red-100",
+      "darkBorderColor": "red-800"
+    }
+  ]
+}

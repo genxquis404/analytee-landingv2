@@ -1,0 +1,1 @@
+[2025-11-29 20:56:27] [PID:28080] [IP:::1] [USER:anonymous] [ERROR] [db.php:27] Error en conexión MySQL | {"host":"localhost","db":"analytee_db","error":"could not find driver"}

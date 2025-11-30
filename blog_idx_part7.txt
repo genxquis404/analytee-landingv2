@@ -1,0 +1,54 @@
+         <p class="text-gray-400 text-sm leading-relaxed">
+                        Plataforma líder en gestión de reputación online y análisis de experiencia de cliente impulsada por IA.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Producto</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-secondary transition-colors">Características</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Precios</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Casos de Uso</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">API</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Recursos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="/blog/" class="hover:text-secondary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Guías ORM</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Webinars</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Soporte</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="/politica-privacidad.html" class="hover:text-secondary transition-colors">Privacidad</a></li>
+                        <li><a href="/terminos-condiciones.html" class="hover:text-secondary transition-colors">Términos</a></li>
+                        <li><a href="/politica-cookies.html" class="hover:text-secondary transition-colors">Cookies</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Seguridad</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500 text-center md:text-left mb-4 md:mb-0">
+                    &copy; 2024 Analytee Inc. Todos los derechos reservados.
+                </p>
+                <div class="text-sm text-gray-500 flex items-center">
+                    <i class="fa-solid fa-globe mr-2"></i> Español
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

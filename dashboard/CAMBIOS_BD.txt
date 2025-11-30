@@ -1,0 +1,159 @@
+================================================================================
+CAMBIOS EN BASE DE DATOS - USUARIO ADMIN
+================================================================================
+Fecha: 27 de Noviembre de 2025
+Usuario: leox433 / Admin
+Email: contacto@analytee.com
+Contraseña: xX6056622d.@
+================================================================================
+
+📊 INFORMACIÓN TÉCNICA:
+
+Base de Datos: analytee_db
+Tabla: users
+Método: UPDATE o INSERT
+
+Tabla USERS estructura:
+┌────────────────┬──────────────┬──────┐
+│ Columna        │ Tipo         │ Req. │
+├────────────────┬──────────────┬──────┤
+│ id             │ INT AUTO_INC │ PK   │
+│ name           │ VARCHAR(255) │ SÍ   │
+│ email          │ VARCHAR(255) │ SÍ   │
+│ password_hash  │ VARCHAR(255) │ SÍ   │
+│ role           │ ENUM         │ SÍ   │
+│ status         │ ENUM         │ SÍ   │
+│ created_at     │ TIMESTAMP    │ SÍ   │
+│ updated_at     │ TIMESTAMP    │ SÍ   │
+│ last_login_at  │ TIMESTAMP    │ NO   │
+└────────────────┴──────────────┴──────┘
+
+================================================================================
+
+✅ CAMBIO A EJECUTAR:
+
+OPCIÓN 1: UPDATE (si el usuario existe)
+────────────────────────────────────────
+
+UPDATE users 
+SET 
+    name = 'Admin',
+    email = 'contacto@analytee.com',
+    password_hash = '$2y$12$NiVN3rK0YIyUm3I68cWPFehq3lpnDQ62J0YfeXDoGSrXJJQQGNzdO',
+    role = 'superadmin',
+    status = 'active',
+    updated_at = NOW()
+WHERE 
+    email = 'contacto@analytee.com' 
+    OR name = 'leox433';
+
+
+OPCIÓN 2: INSERT (si el usuario no existe)
+───────────────────────────────────────────
+
+INSERT INTO users (name, email, password_hash, role, status)
+VALUES (
+    'Admin',
+    'contacto@analytee.com',
+    '$2y$12$NiVN3rK0YIyUm3I68cWPFehq3lpnDQ62J0YfeXDoGSrXJJQQGNzdO',
+    'superadmin',
+    'active'
+);
+
+================================================================================
+
+📋 VALORES A APLICAR:
+
+name:            Admin
+email:           contacto@analytee.com
+password_hash:   $2y$12$NiVN3rK0YIyUm3I68cWPFehq3lpnDQ62J0YfeXDoGSrXJJQQGNzdO
+role:            superadmin
+status:          active
+
+Método de Hash:  bcrypt (PASSWORD_BCRYPT, cost 12)
+Contraseña:      xX6056622d.@
+Verificación:    password_verify('xX6056622d.@', hash) => TRUE
+
+================================================================================
+
+🔍 VERIFICACIÓN DESPUÉS DEL CAMBIO:
+
+SELECT id, name, email, password_hash, role, status 
+FROM users 
+WHERE email = 'contacto@analytee.com' OR name = 'leox433';
+
+Resultado esperado:
+┌────┬───────┬───────────────────────────┬──────────────────────────────┬──────────┬────────┐
+│ id │ name  │ email                     │ password_hash                │ role     │ status │
+├────┼───────┼───────────────────────────┼──────────────────────────────┼──────────┼────────┤
+│  N │ Admin │ contacto@analytee.com     │ $2y$12$NiVN3r... (60 chars)  │ superadm │ active │
+└────┴───────┴───────────────────────────┴──────────────────────────────┴──────────┴────────┘
+
+================================================================================
+
+🛠️ CÓMO EJECUTAR:
+
+OPCIÓN A: Ejecutar script PHP (RECOMENDADO)
+─────────────────────────────────────────
+URL: https://analytee.com/dashboard/SETUP_ADMIN_USER.php
+Resultado: Visual en navegador con confirmación
+
+OPCIÓN B: phpMyAdmin
+──────────────────
+1. Acceder a phpMyAdmin
+2. Seleccionar BD: analytee_db
+3. Tab: SQL
+4. Copiar SQL anterior
+5. Click: Ejecutar
+
+OPCIÓN C: Línea de comandos
+──────────────────────────
+mysql -u analytee_user -p analytee_db < setup_admin_user.sql
+
+OPCIÓN D: Heidi SQL / MySQL Workbench
+────────────────────────────────────
+Abrir cliente SQL
+Conectar a: localhost, usuario: analytee_user
+Copiar SQL anterior
+Ejecutar
+
+================================================================================
+
+⚠️ NOTAS IMPORTANTES:
+
+1. Hash Bcrypt:
+   - Siempre usar password_verify() para comparar
+   - Nunca comparar strings directamente
+   - El hash incluye salt automático
+   - Cost factor: 12 (2^12 = 4096 iteraciones)
+
+2. Usuario Admin:
+   - role: 'superadmin' permite acceso a todas las secciones
+   - status: 'active' es REQUERIDO para login
+   - Se puede buscar por email O por name
+
+3. Tabla users:
+   - email es UNIQUE, no duplicar
+   - created_at y updated_at se actualizan automáticamente
+   - password_hash debe ser exactly 60 caracteres
+
+4. Security:
+   - El script PHP verifica todo automáticamente
+   - Se recomienda ejecutar SETUP_ADMIN_USER.php
+   - Si hay error, usar phpMyAdmin como fallback
+
+================================================================================
+
+✅ DESPUÉS DEL CAMBIO:
+
+Login test:
+- URL: https://analytee.com/dashboard/login.php
+- Usuario: leox433 O contacto@analytee.com
+- Contraseña: xX6056622d.@
+- Resultado esperado: Acceso al dashboard
+
+Log verification:
+- Archivo: /dashboard/security.log
+- Evento esperado: "LOGIN_SUCCESS"
+
+================================================================================

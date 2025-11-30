@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Redirección a la nueva página 404 -->
+    <script>
+        // Redirigir inmediatamente a la nueva ubicación
+        window.location.href = '/src/pages/404.html';
+    </script>
+    
+    <title>Redirigiendo...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066CC',
+                        secondary: '#00B2FF',
+                        dark: '#0F172A',
+                        light: '#F8FAFC',
+                        slate: '#475569'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { display: none;}
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(#0066CC 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark overflow-hidden h-screen flex flex-col">
+
+    <!-- Navigation (Simplified for Error Page) -->
+    <nav id="navbar" class="w-full py-6 px-8 flex justify-between items-center fixed top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">
+                <i class="fa-solid fa-shapes"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-dark">TechCorp</span>
+        </div>
+        <a href="#" class="px-6 py-2.5 rounded-full bg-white border border-gray-200 text-sm font-medium text-slate hover:bg-gray-50 transition-colors shadow-sm">
+            Contactar Soporte
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="error-content" class="flex-1 flex items-center justify-center relative w-full h-full">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+        <div class="absolute top-20 right-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 left-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-16">
+                
+                <!-- Left Column: Text Content -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left space-y-8">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-red-50 border border-red-100 text-red-600 text-sm font-semibold mb-4">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        Error 404
+                    </div>
+                    
+                    <h1 class="text-6xl lg:text-8xl font-extrabold tracking-tight text-dark mb-4">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Oops!</span>
+                        <br>Página perdida.
+                    </h1>
+                    
+                    <p class="text-lg text-slate max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Parece que has navegado hacia un espacio vacío. La página que buscas ha sido movida, eliminada o nunca existió.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#" class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-house"></i>
+                            Volver al Inicio
+                        </a>
+                        <a href="#" class="px-8 py-4 rounded-xl bg-white border border-gray-200 text-dark font-semibold hover:bg-gray-50 hover:border-gray-300 transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Buscar
+                        </a>
+                    </div>
+
+                    <!-- Helpful Links -->
+                    <div class="pt-8 border-t border-gray-200 mt-8">
+                        <p class="text-sm text-slate mb-4 font-medium">Podría interesarte:</p>
+                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <a href="#" class="text-sm text-slate hover:text-primary transition-colors flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-100 shadow-sm hover:shadow-md">
+                                <i class="fa-solid fa-cube text-secondary"></i> Productos
+                            </a>
+                            <a href="#" class="text-sm text-slate hover:text-primary transition-colors flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-100 shadow-sm hover:shadow-md">
+                                <i class="fa-solid fa-newspaper text-secondary"></i> Blog
+                            </a>
+                            <a href="#" class="text-sm text-slate hover:text-primary transition-colors flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-100 shadow-sm hover:shadow-md">
+                                <i class="fa-solid fa-users text-secondary"></i> Nosotros
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Illustration -->
+                <div class="w-full lg:w-1/2 relative flex justify-center items-center">
+                    <div class="relative w-full max-w-lg aspect-square">
+                        <!-- Custom CSS Composition for 404 Illustration -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-50 to-white rounded-full shadow-2xl border border-white"></div>
+                        
+                        <!-- Central Image -->
+                        <div class="absolute inset-4 rounded-full overflow-hidden flex items-center justify-center bg-white/50 backdrop-blur-sm">
+                           <div class="relative w-full h-full flex items-center justify-center">
+                                <!-- Animated Abstract Elements -->
+                                <div class="absolute w-64 h-64 bg-gradient-to-br from-primary to-secondary rounded-3xl rotate-12 opacity-10 animate-pulse"></div>
+                                <div class="absolute w-56 h-56 bg-gradient-to-tl from-secondary to-primary rounded-full -rotate-6 opacity-10"></div>
+                                
+                                <img class="w-80 h-80 object-contain relative z-10 drop-shadow-2xl animate-float" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/1ccf42e7f5-5d04c05e68a7ab39dcb4.png" alt="isometric 3d illustration of a futuristic robot looking confused at a broken holographic map, blue and white color palette, clean minimalistic style, high quality render" />
+                                
+                                <!-- Floating Elements -->
+                                <div class="absolute top-1/4 right-10 bg-white p-3 rounded-xl shadow-lg animate-bounce" style="animation-duration: 3s;">
+                                    <i class="fa-solid fa-question text-2xl text-primary"></i>
+                                </div>
+                                <div class="absolute bottom-1/4 left-10 bg-white p-3 rounded-xl shadow-lg animate-bounce" style="animation-duration: 4s;">
+                                    <i class="fa-solid fa-unlink text-2xl text-secondary"></i>
+                                </div>
+                                <div class="absolute top-10 left-1/3 bg-white px-4 py-2 rounded-lg shadow-md animate-pulse">
+                                    <span class="text-xs font-bold text-slate">404 Not Found</span>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Minimal) -->
+    <footer id="footer" class="w-full py-6 text-center text-slate text-sm relative z-10">
+        <p>&copy; 2024 TechCorp. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

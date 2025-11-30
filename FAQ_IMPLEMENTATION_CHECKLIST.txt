@@ -1,0 +1,168 @@
+═══════════════════════════════════════════════════════════════
+   FAQ SYSTEM MIGRATION - IMPLEMENTATION CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+✅ COMPLETED TASKS:
+
+Backend Files Modified:
+  ✓ /dashboard/faq/index.php - List all FAQs from MySQL
+  ✓ /dashboard/faq/create.php - Create form (no backend changes)
+  ✓ /dashboard/faq/store.php - INSERT new FAQ to MySQL
+  ✓ /dashboard/faq/edit.php - Load FAQ from MySQL for editing
+  ✓ /dashboard/faq/update.php - UPDATE FAQ in MySQL
+  ✓ /dashboard/faq/delete.php - DELETE FAQ from MySQL
+  ✓ /faq_feed.php - Landing page FAQ JSON feed from MySQL
+
+Database Files:
+  ✓ /dashboard/migrations/001_create_faqs_table.sql - SQL schema
+  ✓ All files use PDO prepared statements
+  ✓ All files include db.php require statement
+
+Documentation Files:
+  ✓ FAQ_MIGRATION_COMPLETE.md - Full migration guide
+  ✓ /dashboard/faq/FAQ_MIGRATION_SETUP.md - Setup instructions
+  ✓ MIGRATION_SUMMARY.md - Comprehensive summary
+  ✓ verify_migration.php - Verification script
+  ✓ FAQ_IMPLEMENTATION_CHECKLIST.txt - This file
+
+═══════════════════════════════════════════════════════════════
+
+📋 NEXT STEPS - COMPLETE THESE:
+
+1. CREATE DATABASE TABLE (REQUIRED)
+   ☐ Run SQL migration:
+     mysql -u analytee_user -p analytee_db < dashboard/migrations/001_create_faqs_table.sql
+   
+   ☐ Or copy/paste SQL into database client:
+     CREATE TABLE IF NOT EXISTS faqs (
+         id INT AUTO_INCREMENT PRIMARY KEY,
+         question TEXT NOT NULL,
+         answer TEXT NOT NULL,
+         status ENUM('published','draft') DEFAULT 'published',
+         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+     );
+
+2. VERIFY DATABASE CONNECTION
+   ☐ Check /dashboard/db.php credentials match your MySQL setup
+   ☐ Verify database 'analytee_db' exists
+   ☐ Verify user 'analytee_user' has permissions
+   ☐ Check password in .env file
+
+3. TEST DATABASE CONNECTION
+   ☐ Open http://your-domain.com/verify_migration.php
+   ☐ All checks should pass (green checkmarks)
+
+4. TEST EACH FEATURE
+   ☐ Create new FAQ: /dashboard/faq/create.php
+   ☐ List FAQs: /dashboard/faq/index.php
+   ☐ Edit FAQ: Click "Editar" in list
+   ☐ Delete FAQ: Click "Eliminar" in list
+   ☐ Check landing page: index.html (FAQ section)
+
+5. VERIFY LANDING PAGE INTEGRATION
+   ☐ Go to index.html
+   ☐ Scroll to FAQ section
+   ☐ Should display published FAQs
+   ☐ Try unpublishing a FAQ (should disappear)
+   ☐ Open browser console (F12) for any errors
+
+═══════════════════════════════════════════════════════════════
+
+🔍 VERIFICATION COMMANDS:
+
+Check table created:
+  mysql> SELECT COUNT(*) FROM faqs;
+
+Check table structure:
+  mysql> DESCRIBE faqs;
+
+View all FAQs:
+  mysql> SELECT id, question, status FROM faqs ORDER BY created_at DESC;
+
+Test feed endpoint:
+  curl http://your-domain.com/faq_feed.php
+
+═══════════════════════════════════════════════════════════════
+
+📁 FILE STRUCTURE:
+
+/dashboard/faq/
+  ├── index.php (LIST - from MySQL)
+  ├── create.php (CREATE form)
+  ├── store.php (INSERT to MySQL)
+  ├── edit.php (EDIT form - load from MySQL)
+  ├── update.php (UPDATE in MySQL)
+  ├── delete.php (DELETE from MySQL)
+  ├── FAQ_MIGRATION_SETUP.md
+  └── data/ (OLD - can delete after migration)
+      └── faqs.json (OLD - no longer used)
+
+/
+  ├── faq_feed.php (PUBLIC - returns JSON for landing page)
+  ├── index.html (Landing page - unchanged, fetches from faq_feed.php)
+  ├── MIGRATION_SUMMARY.md (Full documentation)
+  ├── verify_migration.php (Run this to test)
+  └── FAQ_IMPLEMENTATION_CHECKLIST.txt (This file)
+
+/dashboard/
+  ├── db.php (MySQL connection - verify credentials)
+  └── migrations/
+      └── 001_create_faqs_table.sql (Create table SQL)
+
+═══════════════════════════════════════════════════════════════
+
+🎯 STATUS FIELD VALUES:
+
+Only these two values are valid:
+
+  'published' - FAQ is visible on landing page (index.html)
+  'draft'     - FAQ is hidden from landing page
+
+When creating: Use submit button name to set status
+  - "Guardar como borrador" → status = 'draft'
+  - "Publicar" → status = 'published'
+
+═══════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT NOTES:
+
+1. JSON SYSTEM DEPRECATED
+   The old JSON file system (/dashboard/faq/data/faqs.json) is
+   completely replaced. All operations now use MySQL.
+
+2. FIELD SIMPLIFICATION
+   Removed fields: category, keywords, tags, seo_description, order
+   Kept fields: question, answer, status, created_at, updated_at
+   
+   If you need these fields, modify the database schema first.
+
+3. AUTHENTICATION REQUIRED
+   All dashboard FAQ pages (/dashboard/faq/*) require login
+   Ensure user is authenticated via /dashboard/auth.php
+
+4. BACKWARDS COMPATIBILITY
+   Landing page (index.html) unchanged - just uses new endpoint
+   Old /faq_feed.php behavior preserved with MySQL backend
+
+═══════════════════════════════════════════════════════════════
+
+✨ AFTER COMPLETING ALL STEPS:
+
+Your FAQ system will have:
+  ✓ MySQL database storage
+  ✓ Secure PDO queries
+  ✓ Dashboard CRUD operations
+  ✓ Landing page integration
+  ✓ Status management (draft/published)
+  ✓ Automatic timestamps
+  ✓ Authentication protection
+
+═══════════════════════════════════════════════════════════════
+
+Need help? See:
+  - FAQ_MIGRATION_COMPLETE.md (Full guide)
+  - /dashboard/faq/FAQ_MIGRATION_SETUP.md (Setup guide)
+  - MIGRATION_SUMMARY.md (Detailed summary)
+
+═══════════════════════════════════════════════════════════════

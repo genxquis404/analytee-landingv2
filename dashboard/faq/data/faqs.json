@@ -1,0 +1,49 @@
+{
+  "faqs": [
+    {
+      "id": "1",
+      "question": "¿Qué es Analytee y cómo funciona?",
+      "answer": "Analytee es una plataforma de análisis de reseñas de Google Maps impulsada por Inteligencia Artificial. Nuestro sistema conecta con tu perfil de Google Business, analiza miles de reseñas utilizando procesamiento de lenguaje natural, y te proporciona insights accionables para mejorar tu reputación online y experiencia de cliente.",
+      "order": 1,
+      "status": "published",
+      "created_at": "2025-11-25",
+      "updated_at": "2025-11-25"
+    },
+    {
+      "id": "2",
+      "question": "¿Cuánto tiempo toma ver resultados?",
+      "answer": "La mayoría de nuestros clientes comienzan a ver mejoras en su reputación dentro de las primeras 2-3 semanas. El análisis inicial se completa en 24 horas y proporciona un plan de acción inmediato. Los resultados completos suelen manifestarse en 30-60 días dependiendo de la implementación de las recomendaciones.",
+      "order": 2,
+      "status": "published",
+      "created_at": "2025-11-25",
+      "updated_at": "2025-11-25"
+    },
+    {
+      "id": "3",
+      "question": "¿Es seguro conectar mi cuenta de Google Business?",
+      "answer": "Sí, completamente. Utilizamos conexiones seguras y API oficiales de Google. Nunca solicitamos tus credenciales de acceso directo y todos los datos se procesan con encriptación de extremo a extremo. Cumplimos con GDPR y todas las normativas de protección de datos.",
+      "order": 3,
+      "status": "published",
+      "created_at": "2025-11-25",
+      "updated_at": "2025-11-25"
+    },
+    {
+      "id": "4",
+      "question": "¿Qué tipos de negocios pueden beneficiarse de Analytee?",
+      "answer": "Analytee es ideal para cualquier negocio con presencia en Google Maps: restaurantes, hoteles, tiendas retail, servicios profesionales, centros médicos, agencias de viajes, etc. Nuestros algoritmos están optimizados especialmente para el español y funcionan con cualquier volumen de reseñas.",
+      "order": 4,
+      "status": "published",
+      "created_at": "2025-11-25",
+      "updated_at": "2025-11-25"
+    },
+    {
+      "id": "5",
+      "question": "¿Qué incluye el análisis gratuito?",
+      "answer": "Nuestro análisis gratuito incluye: 1) Puntuación de salud de marca actual, 2) Análisis de sentimiento de las últimas 100 reseñas, 3) Identificación de las 3 áreas críticas de mejora, 4) Comparativa básica con 2 competidores principales, 5) Recomendaciones priorizadas. Sin coste ni compromiso.",
+      "order": 5,
+      "status": "published",
+      "created_at": "2025-11-25",
+      "updated_at": "2025-11-25"
+    }
+  ]
+}

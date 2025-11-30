@@ -1,0 +1,83 @@
+IONES</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+
+                        <?php if (empty($posts)): ?>
+                            <tr>
+                                <td colspan="5" class="py-6 text-center text-soft">
+                                    No se han creado artículos todavía.
+                                </td>
+                            </tr>
+                        <?php else: ?>
+
+                        <?php foreach ($posts as $post): ?>
+                            <tr class="hover:bg-body/40">
+                                <td class="py-4 pr-4">
+                                    <span class="font-medium text-text">
+                                        <?= htmlspecialchars($post['title'] ?? 'Sin título'); ?>
+                                    </span>
+                                </td>
+
+                                <td class="py-4 pr-4">
+                                    <?php
+                                    $status = strtolower(trim($post['status'] ?? 'draft'));
+                                    $badge = [
+                                        'published' => 'bg-success/20 text-success',
+                                        'draft'     => 'bg-warning/20 text-warning',
+                                        'scheduled' => 'bg-accent/20 text-accent',
+                                    ];
+                                    ?>
+                                    <span class="px-2.5 py-1 rounded text-xs font-medium <?= $badge[$status] ?? 'bg-border text-soft' ?>">
+                                        <?= ucfirst($status); ?>
+                                    </span>
+                                </td>
+
+                                <td class="py-4 pr-4 text-soft">
+                                    <?= htmlspecialchars($post['author'] ?? '—'); ?>
+                                </td>
+
+                                <td class="py-4 pr-4 text-soft">
+                                    <?php
+                                        $date = $post['created_at'] ?? '';
+                                        echo $date ? date('d/m/Y H:i', strtotime($date)) : '—';
+                                    ?>
+                                </td>
+
+                                <td class="py-4 text-right space-x-3">
+
+                                    <!-- Ver -->
+                                    <a href="/blog-post.php?id=<?= urlencode($post['id']); ?>"
+                                       class="text-accent hover:text-white">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+
+                                    <!-- Editar -->
+                                    <a href="/dashboard/blog/edit.php?id=<?= urlencode($post['id']); ?>"
+                                       class="text-primary hover:text-white">
+                                        <i class="fa-regular fa-pen-to-square"></i>
+                                    </a>
+
+                                    <!-- Eliminar -->
+                                    <a href="/dashboard/blog/delete.php?id=<?= urlencode($post['id']); ?>"
+                                       onclick="return confirm('¿Eliminar este post?')"
+                                       class="text-danger hover:text-white">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </a>
+
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+
+                        <?php endif; ?>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+# Configuración de seguridad para el módulo de blog
+# Hereda la configuración del dashboard principal
+
+# Prevenir acceso directo a archivos de datos
+<Files "data/*">
+    Require all denied
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevenir acceso directo al archivo JSON
+<Files "*.json">
+    Require all denied
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Permitir acceso solo a archivos PHP específicos
+<Files "index.php">
+    Require all granted
+</Files>
+
+<Files "create.php">
+    Require all granted
+</Files>
+
+<Files "store.php">
+    Require all granted
+</Files>
+
+<Files "edit.php">
+    Require all granted
+</Files>
+
+<Files "update.php">
+    Require all granted
+</Files>
+
+<Files "delete.php">
+    Require all granted
+</Files>
+
+<Files "view.php">
+    Require all granted
+</Files>
+
+# Prevenir listado de directorios
+Options -Indexes
+
+# Seguridad adicional
+<IfModule mod_headers.c>
+    # Prevenir clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevenir MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # Prevenir XSS
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Configuración de sesión segura
+<IfModule mod_php.c>
+    # Configuración de cookies de sesión
+    php_value session.cookie_httponly 1
+    php_value session.cookie_secure 1
+    php_value session.use_only_cookies 1
+    php_value session.cookie_samesite Strict
+</IfModule>
+
+# Rewrites para manejo de rutas limpias
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Si no existe el archivo y no es un directorio
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Redirigir a index.php por defecto
+    RewriteRule ^.*$ index.php [L]
+</IfModule>

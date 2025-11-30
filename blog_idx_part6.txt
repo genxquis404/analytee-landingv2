@@ -1,0 +1,78 @@
+l justify-end p-6">
+                            <div class="flex items-center gap-2 mb-3">
+                                <i class="fa-solid fa-hospital text-secondary text-xl"></i>
+                                <span class="text-secondary font-bold text-sm uppercase tracking-wide">Salud</span>
+                            </div>
+                            <h3 class="blog-title text-2xl font-bold text-white mb-3 leading-tight">
+                                Reputación Médica: Privacidad y Transparencia
+                            </h3>
+                            <p class="text-white/80 text-sm mb-4">
+                                Balance entre responder reseñas y proteger información médica del paciente.
+                            </p>
+                            <div class="flex items-center text-white/70 text-xs">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> 15 Feb 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="newsletter-cta" class="py-20 bg-gradient-to-r from-primary to-blue-700 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <i class="fa-solid fa-envelope-open-text text-primary text-2xl"></i>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">
+                Recibe Insights Semanales Directamente en tu Inbox
+            </h2>
+            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+                Únete a más de 5,000 profesionales de CX que reciben estrategias accionables cada semana.
+            </p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto mb-6">
+                <input type="email" placeholder="tu@empresa.com" class="flex-1 px-6 py-4 rounded-lg text-gray-900 focus:outline-none focus:ring-4 focus:ring-secondary/50 shadow-lg">
+                <button type="button" class="px-8 py-4 bg-secondary text-primary font-bold rounded-lg hover:bg-cyan-400 transition-colors shadow-lg whitespace-nowrap">
+                    Suscribirme Gratis
+                </button>
+            </form>
+            
+            <p class="text-blue-200 text-sm">
+                <i class="fa-solid fa-shield-halved mr-1"></i> Sin spam. Cancela cuando quieras.
+            </p>
+        </div>
+    </section>
+
+    <section id="pagination" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center gap-2">
+                <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary transition-colors">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="w-10 h-10 rounded-lg bg-primary text-white font-bold">1</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-300 text-neutral hover:border-primary hover:text-primary transition-colors">2</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-300 text-neutral hover:border-primary hover:text-primary transition-colors">3</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-300 text-neutral hover:border-primary hover:text-primary transition-colors">4</button>
+                <span class="text-gray-400 px-2">...</span>
+                <button class="w-10 h-10 rounded-lg border border-gray-300 text-neutral hover:border-primary hover:text-primary transition-colors">12</button>
+                <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center text-neutral hover:border-primary hover:text-primary transition-colors">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="bg-neutral text-white py-12 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center mr-2">
+                            <i class="fa-solid fa-chart-pie text-white text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight">Analytee</span>
+                    </div>
+           

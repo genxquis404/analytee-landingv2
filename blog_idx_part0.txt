@@ -1,0 +1,123 @@
+<?php
+require_once __DIR__ . '/../dashboard/db.php';
+
+$posts = [];
+
+try {
+    $stmt = $pdo->prepare('
+        SELECT p.id, p.title, p.slug, p.excerpt, p.image, p.created_at, 
+               p.content, COALESCE(c.name, "Sin categoría") AS category,
+               COALESCE(p.reading_time, 5) AS reading_time,
+               COALESCE(p.author, "Analytee") AS author
+        FROM posts p
+        LEFT JOIN categories c ON p.category_id = c.id
+        WHERE p.status = "published"
+        ORDER BY p.created_at DESC
+    ');
+    $stmt->execute();
+    $posts = $stmt->fetchAll();
+} catch (PDOException $e) {
+    error_log('Error fetching posts: ' . $e->getMessage());
+}
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> 
+        window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#004AAD',
+                        secondary: '#00C4FF',
+                        success: '#38B000',
+                        warning: '#FF8A00',
+                        danger: '#E71D36',
+                        neutral: '#4A4A4A',
+                        bg: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Fira Sans', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        body { font-family: 'Roboto', sans-serif; color: #4A4A4A; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Fira Sans', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(90deg, #004AAD 0%, #00C4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-primary {
+            background-color: #004AAD;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #003885;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 74, 173, 0.3);
+        }
+        .blog-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            transition: all 0.4s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .blog-card:hover .blog-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 100%);
+        }
+        .blog-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 100%);
+            transition: all 0.4s ease;
+        }
+        .blog-card:hover .blog-title {
+            transform: translateY(-4px);
+        }
+        .blog-title {
+            transition: transform 0.3s ease;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #004AAD; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #003885; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <nav id="header" class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center mr-3">
+                        <i class="fa-solid fa-chart-pie text-white text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-primary tracking-tight">Analytee</span>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="/" class="text-neutral hover:text-primary font-medium transition-colors">Inicio</a>
+                    <a href="/blog/" class="text-primary hover:text-primary font-medium transition-colors">Blog</a>
+                    <a href="#" class="text-neutral hover:text-primary font-medium transition-colors">Recursos</a>
+                    <a href="#" class="text-neutral hover:text-primary font-medium transition-colors">Contacto</a>
+                </div>
+
+                <div class="hidden md:flex">
+                    <a

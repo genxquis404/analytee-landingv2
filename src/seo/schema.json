@@ -1,0 +1,150 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "Analytee",
+      "url": "https://analytee.com/",
+      "logo": "https://analytee.com/public/assets/logo.png",
+      "description": "Plataforma líder en gestión de reputación online y análisis de experiencia de cliente impulsada por IA",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "ES"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+34-900-000-000",
+        "contactType": "customer service",
+        "availableLanguage": ["Spanish", "English"]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/analytee",
+        "https://twitter.com/analytee",
+        "https://www.instagram.com/analytee"
+      ],
+      "openingHours": "Mo-Fr 09:00-18:00",
+      "priceRange": "$$"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Analytee",
+      "url": "https://analytee.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Plataforma de análisis de reseñas de Google Maps con Inteligencia Artificial para estrategia ORM y CX",
+      "image": "https://analytee.com/public/assets/android-chrome-512x512.png",
+      "creator": {
+        "@type": "Organization",
+        "name": "Analytee"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "description": "Análisis de reputación gratuito"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "LocalBusiness",
+        "name": "Analytee"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "4.8",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Carlos M.",
+        "jobTitle": "Director de Operaciones"
+      },
+      "reviewBody": "Analytee nos permitió identificar que el 'Check-in lento' era la causa del 60% de nuestras reseñas negativas. Implementamos cambios operativos y el impacto fue inmediato.",
+      "datePublished": "2024-01-15"
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "LocalBusiness",
+        "name": "Analytee"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "4.9",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ana P.",
+        "jobTitle": "Directora de Marketing"
+      },
+      "reviewBody": "La capacidad de segmentar reseñas por sucursal nos dio una visión granular que ningún otro software nos ofrecía. Esencial para nuestra estrategia CX.",
+      "datePublished": "2024-02-20"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el análisis de reseñas con IA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nuestro motor de IA procesa el lenguaje natural para entender el sentimiento detrás de cada palabra. Conectamos con tu perfil de Google Business, extraemos años de histórico y categorizamos cada mención por tema (precio, atención, limpieza, etc.) para generar insights accionables."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tiempo toma recibir el análisis gratuito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una vez completado el formulario, recibirás tu informe detallado en menos de 24 horas. El análisis incluye puntuación de salud de marca, análisis de sentimiento de las últimas 100 reseñas y las 3 áreas de mejora más urgentes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es seguro mi información?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, utilizamos protocolos de seguridad estándar de la industria y cumplimos con GDPR. Tus datos están 100% seguros y nunca compartimos información sensible con terceros."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "Analytee",
+      "url": "https://analytee.com/",
+      "logo": "https://analytee.com/public/assets/logo.png",
+      "description": "Consultoría Estratégica en Reputación Online (ORM) y CX Impulsada por IA",
+      "foundingDate": "2023",
+      "employeeCount": "11-50",
+      "knowsLanguage": ["Spanish", "English"],
+      "areaServed": "ES",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de Análisis de Reputación",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Análisis de Reseñas con IA",
+              "description": "Análisis automático de sentimiento y categorización de reseñas"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Consultoría ORM",
+              "description": "Estrategia integral de gestión de reputación online"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

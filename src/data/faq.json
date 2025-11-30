@@ -1,0 +1,79 @@
+{
+  "faq": [
+    {
+      "id": "faq1",
+      "question": "¿Cómo funciona el análisis de reseñas con IA?",
+      "answer": "Nuestro motor de IA procesa el lenguaje natural para entender el sentimiento detrás de cada palabra. Conectamos con tu perfil de Google Business, extraemos años de histórico y categorizamos cada mención por tema (precio, atención, limpieza, etc.) para generar insights accionables.",
+      "category": "tecnologia"
+    },
+    {
+      "id": "faq2",
+      "question": "¿Cuánto tiempo toma recibir el análisis gratuito?",
+      "answer": "Una vez completado el formulario, recibirás tu informe detallado en menos de 24 horas. El análisis incluye puntuación de salud de marca, análisis de sentimiento de las últimas 100 reseñas y las 3 áreas de mejora más urgentes.",
+      "category": "servicio"
+    },
+    {
+      "id": "faq3",
+      "question": "¿Es seguro mi información?",
+      "answer": "Sí, utilizamos protocolos de seguridad estándar de la industria y cumplimos con GDPR. Tus datos están 100% seguros y nunca compartimos información sensible con terceros.",
+      "category": "seguridad"
+    },
+    {
+      "id": "faq4",
+      "question": "¿Qué tipo de empresas pueden beneficiarse de Analytee?",
+      "answer": "Cualquier empresa con presencia en Google Maps puede beneficiarse: restaurantes, hoteles, bancos, retail, servicios profesionales, clínicas, etc. Hemos trabajado con más de 500 empresas de diversos sectores.",
+      "category": "aplicacion"
+    },
+    {
+      "id": "faq5",
+      "question": "¿Necesito instalar algún software?",
+      "answer": "No, Analytee es una plataforma 100% web. Solo necesitas acceso a internet y tu perfil de Google Business. No requiere instalación ni mantenimiento técnico.",
+      "category": "tecnologia"
+    },
+    {
+      "id": "faq6",
+      "question": "¿Qué incluye el informe gratuito?",
+      "answer": "El informe incluye: Puntuación de salud de marca (Brand Health Score), análisis de sentimiento de últimas 100 reseñas, top 3 áreas de mejora urgente, y benchmarking básico vs competidores.",
+      "category": "servicio"
+    },
+    {
+      "id": "faq7",
+      "question": "¿Puedo analizar competidores?",
+      "answer": "Sí, nuestro plan premium incluye análisis competitivo. Puedes comparar tu rendimiento contra hasta 5 competidores directos y descubrir sus fortalezas y debilidades.",
+      "category": "funcionalidades"
+    },
+    {
+      "id": "faq8",
+      "question": "¿Con qué frecuencia se actualizan los datos?",
+      "answer": "Los datos se actualizan en tiempo real. Puedes configurar alertas para recibir notificaciones instantáneas cuando lleguen nuevas reseñas o se detecten tendencias preocupantes.",
+      "category": "tecnologia"
+    }
+  ],
+  "categories": [
+    {
+      "id": "tecnologia",
+      "name": "Tecnología",
+      "icon": "fa-solid fa-microchip"
+    },
+    {
+      "id": "servicio",
+      "name": "Servicio",
+      "icon": "fa-solid fa-headset"
+    },
+    {
+      "id": "seguridad",
+      "name": "Seguridad",
+      "icon": "fa-solid fa-shield-halved"
+    },
+    {
+      "id": "aplicacion",
+      "name": "Aplicación",
+      "icon": "fa-solid fa-industry"
+    },
+    {
+      "id": "funcionalidades",
+      "name": "Funcionalidades",
+      "icon": "fa-solid fa-gear"
+    }
+  ]
+}
